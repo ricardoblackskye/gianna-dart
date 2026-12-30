@@ -1,0 +1,37 @@
+---
+name: PR Reviewer
+
+# Triggered on PR creation/update, mirroring agent-eve's pipeline (#137).
+'on':
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  pr-reviewer:
+    runs-on: ubuntu-latest
+    # Reviewer: cap a hung job (the script has its own 30s fetch timeout, but
+    # this bounds the whole job to avoid burning Actions minutes).
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0 # Fetch all history for diff
+          persist-credentials: false # zizmor: avoid credential persistence via artifacts
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          # global fetch() is available from Node 18+ (reviewer: version note)
+          node-version: '20'
+      - name: Run PR Reviewer
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVE_WEBHOOK_SECRET: ${{ secrets.EVE_WEBHOOK_SECRET || secrets.WEBHOOK_SECRET || secrets.GH_WEBHOOK_SECRET }}
+          EVE_WEBHOOK_URL: ${{ secrets.EVE_WEBHOOK_URL || 'https://agent-eve-gold.vercel.app/api/github/webhook' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MODEL_NAME: ${{ vars.MODEL_NAME || 'openai/gpt-4o-mini' }}
+        run: |
+          node scripts/pr-reviewer.js

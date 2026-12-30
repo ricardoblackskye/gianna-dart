@@ -1,0 +1,21 @@
+/* ReleasenotesPage.css */
+.releasenotes-page {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.releasenotes-content h1 {
+  font-family: var(--font-display);
+  color: var(--color-text-heading);
+  margin-bottom: 1.5rem;
+}
+
+.releasenotes-content pre {
+  background: var(--color-surface);
+  color: var(--color-tile-text);
+  padding: 1.5rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--color-tile-border);
+}
