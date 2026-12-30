@@ -1,5 +1,10 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
+
+export function buildPrDiffUrl(owner, repo, prNumber) {
+  return `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}`;
+}
 
 // ── 1) Secrets redaction (Security) ──────────────────────────────────
 // Every piece of API error text that reaches the logs MUST pass through here.
@@ -377,17 +382,18 @@ export async function runPRReviewer() {
     fail("Failed to read or parse GitHub event.", error);
   }
 
-  let prNumber, repoOwner, repoName, prDiffUrl;
+  let prNumber, repoOwner, repoName, prDiffUrl, baseSha;
   if (event.pull_request) {
     prNumber = event.pull_request.number;
     repoOwner = event.pull_request.base.repo.owner.login;
     repoName = event.pull_request.base.repo.name;
-    prDiffUrl = event.pull_request.diff_url;
+    baseSha = event.pull_request.base?.sha;
+    prDiffUrl = buildPrDiffUrl(repoOwner, repoName, prNumber);
   } else if (event.issue && event.issue.pull_request) {
     prNumber = event.issue.number;
     repoOwner = event.repository.owner.login;
     repoName = event.repository.name;
-    prDiffUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/pulls/${prNumber}.diff`;
+    prDiffUrl = buildPrDiffUrl(repoOwner, repoName, prNumber);
   } else {
     fail("Event does not contain pull request information; cannot review.");
   }
@@ -428,9 +434,18 @@ export async function runPRReviewer() {
     clearTimeout(timeoutId);
 
     if (!diffResponse.ok) {
-      throw new Error(`Failed to fetch diff: ${diffResponse.status} ${diffResponse.statusText}`);
+      if (diffResponse.status === 406 && baseSha) {
+        console.warn("GitHub REST API diff exceeded size limit (406); falling back to local git diff.");
+        prDiff = execFileSync("git", ["diff", `${baseSha}...HEAD`], {
+          encoding: "utf8",
+          maxBuffer: 50 * 1024 * 1024,
+        });
+      } else {
+        throw new Error(`Failed to fetch diff: ${diffResponse.status} ${diffResponse.statusText}`);
+      }
+    } else {
+      prDiff = await diffResponse.text();
     }
-    prDiff = await diffResponse.text();
   } catch (error) {
     fail("Error fetching PR diff.", error);
   }

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import crypto from 'node:crypto'
 import {
+  buildPrDiffUrl,
   redact,
   isCodeReview,
   triggerRemoteEveWebhook,
@@ -207,6 +208,14 @@ Looks good overall, reference exact line numbers above.`
 
       const result = await triggerRemoteEveWebhook('{}')
       expect(result).toEqual({ ok: false })
+    })
+  })
+
+  describe('buildPrDiffUrl helper', () => {
+    it('builds the GitHub REST API PR endpoint without a .diff suffix for private repo auth compatibility', () => {
+      expect(buildPrDiffUrl('ricardoblackskye', 'gianna-dart', 2)).toBe(
+        'https://api.github.com/repos/ricardoblackskye/gianna-dart/pulls/2'
+      )
     })
   })
 })
