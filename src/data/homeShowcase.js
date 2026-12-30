@@ -60,7 +60,7 @@ export const SELECTED_COMMISSIONS = [
     title: 'Provençal Bastide',
     subtitle: 'Curating 18th-century French textiles, stoneware vessels, and patinated timber across sun-washed plaster rooms.',
     image: '/images/mock/commission-bastide.svg',
-    imageAlt: 'Provencal Bastide sun-washed plaster salon and vessel',
+    imageAlt: 'Provençal Bastide sun-washed plaster salon and vessel',
     featured: false,
     to: '/contact'
   }

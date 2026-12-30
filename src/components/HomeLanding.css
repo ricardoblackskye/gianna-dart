@@ -81,9 +81,9 @@
   inset: 0;
   background: linear-gradient(
     95deg,
-    rgb(18 36 56 / 88%) 0%,
-    rgb(18 36 56 / 72%) 50%,
-    rgb(18 36 56 / 44%) 100%
+    rgb(18 36 56 / 90%) 0%,
+    rgb(18 36 56 / 82%) 55%,
+    rgb(18 36 56 / 60%) 100%
   );
   pointer-events: none;
 }
@@ -902,6 +902,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   padding: 0.9rem 1.65rem;
   background-color: var(--color-gold);
   border: 1px solid var(--color-gold);
@@ -953,6 +954,10 @@
 }
 
 @media (width <= 900px) {
+  .home-hero-scrim {
+    background: rgb(18 36 56 / 84%);
+  }
+
   .home-hero-inner {
     grid-template-columns: minmax(0, 1fr);
     padding: 3rem 1.5rem 2.75rem;

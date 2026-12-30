@@ -366,6 +366,7 @@ function HomeLanding({
           <div className="commissions-cta-actions">
             <Link className="commissions-cta-primary" to="/contact">
               Enquire with the Atelier
+              <span aria-hidden="true"> &#8594;</span>
             </Link>
             <a
               className="commissions-cta-secondary"
@@ -374,6 +375,7 @@ function HomeLanding({
               rel="noopener noreferrer"
             >
               Visit L&apos;Écrin Maison Archive
+              <span aria-hidden="true"> &#8594;</span>
             </a>
           </div>
         </div>

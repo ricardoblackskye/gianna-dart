@@ -72,10 +72,10 @@ function App() {
 
           <Link to="/" className="app-header-brand" aria-label="L'Écrin Studio">
             <span className="brand-monogram" aria-hidden="true">L&apos;É</span>
-            <span className="brand-lockup-text">
+            <div className="brand-lockup-text">
               <h1 className="brand-wordmark-heading">L&apos;Écrin Studio</h1>
               <span className="brand-subtitle">Interior Design &amp; Architecture</span>
-            </span>
+            </div>
           </Link>
 
           <div className="app-header-right">
