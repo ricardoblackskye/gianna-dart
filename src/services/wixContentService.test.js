@@ -118,7 +118,7 @@ describe('wixContentService', () => {
       expect(result).toEqual(footerMock)
     })
 
-    it('fetchHeaderJewelBox queries HeaderJewelBox on the primary headless site', async () => {
+    it('fetchHeaderJewelBox queries HeaderTile on the primary headless site', async () => {
       const headerMock = [
         { _id: 'hj-1', _publishStatus: 'PUBLISHED', description: '“An écrin is a jewel box.”' },
       ]
@@ -128,7 +128,7 @@ describe('wixContentService', () => {
       const result = await fetchHeaderJewelBox()
 
       expect(OAuthStrategy).toHaveBeenCalledWith({ clientId: 'new-headless-site-client-id' })
-      expect(fakeClient.items.query).toHaveBeenCalledWith('HeaderJewelBox')
+      expect(fakeClient.items.query).toHaveBeenCalledWith('HeaderTile')
       expect(result).toEqual(headerMock)
     })
 

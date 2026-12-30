@@ -7,12 +7,12 @@ const LIVE_WIX_ROW = {
   title: 'Top Main Tile',
   description: '“An écrin is a jewel box—a sanctuary for things that endure.”',
   topTileMainImage: "wix:image://v1/77cdd2_a5e027e703df472c96ccfc57e3ba789d~mv2.webp/L'%C3%89crin%20Maison.webp#originWidth=1024&originHeight=1024",
-  image1Text: 'This is the alt tag text for the top main image',
-  image: 'wix:image://v1/77cdd2_0739fea62be4437d803ea385137d6016~mv2.webp/The%20Textile%20Archive.webp#originWidth=1024&originHeight=1024',
-  imageAltText: ' 01 - The Textile Archive',
-  image1Text1: '01 - The Textile Archive',
+  topTileImage1AltText: 'This is the alt tag text for the top main image',
+  image1: 'wix:image://v1/77cdd2_0739fea62be4437d803ea385137d6016~mv2.webp/The%20Textile%20Archive.webp#originWidth=1024&originHeight=1024',
+  image1AltTag: ' 01 - The Textile Archive',
+  image1Text: '01 - The Textile Archive',
   image2: 'wix:image://v1/77cdd2_7b6f16ea1e3f4ea98f49c452ac6cbb78~mv2.webp/%20Earthenware%20&%20Clay.webp#originWidth=1024&originHeight=1024',
-  image2AltText: '02 - Earthenware & Clay',
+  image2AltTag: '02 - Earthenware & Clay',
   image2Text: '02 - Earthenware & Clay'
 }
 
@@ -60,12 +60,12 @@ describe('normalizeHeaderJewelBox (#426)', () => {
       _publishStatus: 'PUBLISHED',
       description: '   ',
       topTileMainImage: 'not-a-valid-uri',
-      image1Text: '',
-      image: null,
-      imageAltText: '  ',
-      image1Text1: null,
+      topTileImage1AltText: '',
+      image1: null,
+      image1AltTag: '  ',
+      image1Text: null,
       image2: '',
-      image2AltText: undefined,
+      image2AltTag: undefined,
       image2Text: 'Custom Tile 2 Label'
     }
 

@@ -5,7 +5,7 @@ A headless brochure web application built with React 18, Vite 6, React Router 7,
 
 The system features:
 - **Dual Headless Wix Content Sources**:
-  - **Primary (new) headless Wix site** (`VITE_WIX_CONTENT_CLIENT_ID` / `WIX_CONTENT_CLIENT_ID`): powers CMS pages (`HeaderJewelBox`, `AboutUs`, `AboutLEcrinMaison`, `FooterPages`) and Contact Form submissions (`/api/wix-contact`).
+  - **Primary (new) headless Wix site** (`VITE_WIX_CONTENT_CLIENT_ID` / `WIX_CONTENT_CLIENT_ID`): powers CMS pages (`HeaderTile`, `AboutUs`, `AboutLEcrinMaison`, `FooterPages`) and Contact Form submissions (`/api/wix-contact`).
   - **Existing Gianna D'Art Wix site** (`VITE_WIX_GIANNADART_CLIENT_ID`): powers `/articles` and `/articles/:slug` (`Blog/Posts`, `Blog/Categories`) and any additional CMS collections pulled from the existing site via `fetchGiannaDartCollection`.
 - **Cloudflare Workers API Proxy Layer**: `worker/index.js` serves static assets via `ASSETS` and routes `/api/wix-contact` and `/api/testapi` through `worker/vercelAdapter.js` to `api/`.
 - **SSR Pre-rendering**: Build-time static generation (`scripts/prerender.mjs`) for brochure routes (`/`, `/about`, `/articles`, `/contact`, `/terms-and-conditions`, `/privacy`, `/returns-policy`) and `dist/sitemap.xml`.

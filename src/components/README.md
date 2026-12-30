@@ -5,7 +5,7 @@
 
 ## Interface
 - `ArticleCategoryTags`: Component in [`ArticleCategoryTags.jsx`](./ArticleCategoryTags.jsx). Clickable SVG-tagged category pills for filtering articles.
-- `HomeLanding`: Component in [`HomeLanding.jsx`](./HomeLanding.jsx). Editorial hero and curator's-note archive band wired to Wix `HeaderJewelBox`.
+- `HomeLanding`: Component in [`HomeLanding.jsx`](./HomeLanding.jsx). Editorial hero and curator's-note archive band wired to Wix `HeaderTile`.
 - `ImageModal`: Component in [`ImageModal.jsx`](./ImageModal.jsx). Fullscreen lightbox image viewer with keyboard navigation.
 - `Pagination`: Component in [`Pagination.jsx`](./Pagination.jsx). Sliding 5-page window pagination controls (used by the articles archive).
 - `SectionLink`: Component in [`SectionLink.jsx`](./SectionLink.jsx). Hash-aware section link with smooth scroll on the home route.
