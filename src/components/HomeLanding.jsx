@@ -1,120 +1,380 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
+import SectionLink from './SectionLink'
 import { DEFAULT_HEADER_JEWEL_BOX } from '../data/headerJewelBox'
+import {
+  FLOATING_PROVENANCE_CARD,
+  COMMISSION_CATEGORIES,
+  SELECTED_COMMISSIONS,
+  ATELIER_MATERIALS,
+  JOURNAL_STUDIES,
+} from '../data/homeShowcase'
 import './HomeLanding.css'
 
 /**
- * The home page's editorial top:
- * the Living Archive hero and the curator's-note band with its two archive tiles
- * (wired to Wix `HeaderJewelBox` via `headerContent` / `headerLoading`).
+ * L'Écrin Studio homepage (Sections 1–6):
+ * - Section 1: Full-bleed dark editorial hero + floating provenance card (hero image wired to Wix `HeaderTile`)
+ * - Section 2: Dynamic 3-card Our Discipline row (wired to Wix `HeaderTile` image1–3 fields)
+ * - Section 3: Filterable Selected Commissions showcase
+ * - Section 4: The Atelier Palette (4 material studies)
+ * - Section 5: The Journal preview (featured + 2 secondary essays)
+ * - Section 6: Private Commissions CTA band
  */
 function HomeLanding({
   headerContent = DEFAULT_HEADER_JEWEL_BOX,
   headerLoading = false,
 }) {
+  const [activeCategory, setActiveCategory] = useState('ALL')
+
   const content = headerContent || DEFAULT_HEADER_JEWEL_BOX
-  const captionLines = typeof content.tile1Caption === 'string' && content.tile1Caption.trim().length > 0
-    ? content.tile1Caption.split('\n')
-    : null
+  const disciplines =
+    Array.isArray(content.disciplines) && content.disciplines.length > 0
+      ? content.disciplines
+      : DEFAULT_HEADER_JEWEL_BOX.disciplines
+
+  const visibleCommissions =
+    activeCategory === 'ALL'
+      ? SELECTED_COMMISSIONS
+      : SELECTED_COMMISSIONS.filter((item) => item.category === activeCategory)
 
   return (
     <div className="home-frame" aria-busy={headerLoading ? 'true' : undefined}>
-      <div className="home-frame-outline" aria-hidden="true" />
+      {/* Section 1: Full-bleed Editorial Hero + Floating Provenance Card */}
       <section className="home-hero" aria-labelledby="home-hero-title">
+        <div className="home-hero-media">
+          {headerLoading ? (
+            <div className="header-tile-skeleton header-hero-skeleton" aria-hidden="true" />
+          ) : (
+            <img
+              className="home-hero-bg"
+              src={content.heroImage}
+              alt={content.heroImageAlt}
+              width="1600"
+              height="900"
+            />
+          )}
+          <div className="home-hero-scrim" aria-hidden="true" />
+        </div>
+
         <div className="home-hero-inner">
           <div className="home-hero-copy">
+            <p className="home-hero-kicker">01 / The Atelier</p>
             <h2 id="home-hero-title" className="home-hero-title">
-              L&apos;Écrin Maison
+              L&apos;Écrin Studio
             </h2>
-            <p className="home-hero-kicker">01 / The Living Archive</p>
-            <p className="home-hero-tagline">
-              Curated Antiques, French Stoneware
-              <br />
-              &amp; Rare Objects of Sanctuary
+            <p className="home-hero-subkicker">
+              Bespoke Interior Architecture · Spatial Planning · Historic Restorations &amp; Tailored Residential Design
             </p>
-            <Link className="home-hero-cta" to="/articles">
-              Read our articles
-              <span aria-hidden="true"> &#8594;</span>
-            </Link>
+            <p className="home-hero-tagline">
+              Sculpting light, volume, and provenance into enduring spatial sanctuary.
+            </p>
+            <div className="home-hero-actions">
+              <SectionLink id="selected-commissions" className="home-hero-cta">
+                Explore the Portfolio
+                <span aria-hidden="true"> &#8594;</span>
+              </SectionLink>
+              <Link className="home-hero-cta-secondary" to="/contact">
+                Book a Consultation
+              </Link>
+            </div>
           </div>
-          <figure className="home-hero-figure">
-            {headerLoading ? (
-              <div className="header-tile-skeleton header-hero-skeleton" aria-hidden="true" />
-            ) : (
+
+          <aside className="provenance-card" aria-label="Provenance and elevation preview">
+            <div className="provenance-card-header">
+              <span className="provenance-kicker">{FLOATING_PROVENANCE_CARD.kicker}</span>
+              <span className="provenance-commission">{FLOATING_PROVENANCE_CARD.commissionNumber}</span>
+            </div>
+            <div className="provenance-card-media">
               <img
-                src={content.heroImage}
-                alt={content.heroImageAlt}
-                width="800"
-                height="600"
+                src={FLOATING_PROVENANCE_CARD.image}
+                alt={FLOATING_PROVENANCE_CARD.imageAlt}
+                width="400"
+                height="240"
               />
-            )}
-          </figure>
+            </div>
+            <ul className="provenance-swatches" aria-label="Material palette swatches">
+              {FLOATING_PROVENANCE_CARD.swatches.map((swatch) => (
+                <li key={swatch.label} className="provenance-swatch">
+                  <span
+                    className="provenance-swatch-dot"
+                    style={{ backgroundColor: swatch.color }}
+                    aria-hidden="true"
+                  />
+                  <span className="provenance-swatch-label">{swatch.label}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
-      <section className="archive-band" aria-label="From the curator's note">
-        <div className="archive-band-inner">
-          <blockquote className="archive-quote">
-            {headerLoading ? (
-              <div className="header-quote-skeleton" aria-hidden="true">
-                <span className="header-tile-skeleton header-quote-line" />
-                <span className="header-tile-skeleton header-quote-line short" />
-              </div>
-            ) : (
-              <p>{content.description}</p>
-            )}
-          </blockquote>
-          <div className="archive-tiles">
-            <figure className="archive-tile" id="textile-archive">
-              <div className="archive-tile-media">
-                {headerLoading ? (
-                  <div className="header-tile-skeleton archive-media-skeleton" aria-hidden="true" />
-                ) : (
-                  <>
-                    <img
-                      src={content.tile1Image}
-                      alt={content.tile1ImageAlt}
-                      width="400"
-                      height="400"
-                    />
-                    {captionLines && (
-                      <figcaption className="archive-tile-caption">
-                        {captionLines.map((line, index) => (
-                          <span key={`${index}-${line}`}>
-                            {index > 0 && <br />}
-                            {line}
-                          </span>
-                        ))}
-                      </figcaption>
-                    )}
-                  </>
-                )}
-              </div>
-              {headerLoading ? (
-                <span className="header-tile-skeleton header-label-skeleton" aria-hidden="true" />
-              ) : (
-                <p className="archive-tile-label">{content.tile1Text}</p>
-              )}
-            </figure>
-            <figure className="archive-tile">
-              <div className="archive-tile-media">
-                {headerLoading ? (
-                  <div className="header-tile-skeleton archive-media-skeleton" aria-hidden="true" />
-                ) : (
+      {/* Section 2: Dynamic 3-Card Our Discipline Row */}
+      <section id="our-discipline" className="discipline-section" aria-labelledby="discipline-heading">
+        <div className="studio-section-inner">
+          <div className="section-header-split">
+            <div>
+              <p className="section-kicker">02 / The Practice</p>
+              <h2 id="discipline-heading" className="section-heading">
+                Our Discipline
+              </h2>
+            </div>
+            <p className="section-intro">
+              From listed Georgian townhouses to rural French manoirs, every commission begins with
+              proportion, light, and historical respect.
+            </p>
+          </div>
+
+          <div className="discipline-grid">
+            {headerLoading
+              ? [0, 1, 2].map((slot) => (
+                  <article
+                    key={slot}
+                    className="discipline-card discipline-card-skeleton"
+                    aria-hidden="true"
+                  >
+                    <div className="header-tile-skeleton discipline-media-skeleton" />
+                    <div className="discipline-card-body">
+                      <span className="header-tile-skeleton discipline-num-skeleton" />
+                      <span className="header-tile-skeleton discipline-title-skeleton" />
+                      <span className="header-tile-skeleton discipline-line-skeleton" />
+                      <span className="header-tile-skeleton discipline-line-skeleton short" />
+                      <span className="header-tile-skeleton discipline-client-skeleton" />
+                    </div>
+                  </article>
+                ))
+              : disciplines.map((discipline) => (
+                  <article key={discipline.number || discipline.title} className="discipline-card">
+                    <div className="discipline-card-media">
+                      <img
+                        src={discipline.image}
+                        alt={discipline.imageAlt}
+                        width="640"
+                        height="480"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="discipline-card-body">
+                      <span className="discipline-number">{discipline.number}</span>
+                      <h3 className="discipline-title">{discipline.title}</h3>
+                      <p className="discipline-description">{discipline.description}</p>
+                      <p className="discipline-client">
+                        <span className="discipline-client-label">CLIENT PROJECT:</span>{' '}
+                        {discipline.clientProject}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Filterable Selected Commissions Showcase */}
+      <section
+        id="selected-commissions"
+        className="commissions-section"
+        aria-labelledby="commissions-heading"
+      >
+        <div className="studio-section-inner">
+          <div className="commissions-header">
+            <div>
+              <p className="section-kicker section-kicker-stone">03 / Selected Commissions</p>
+              <h2 id="commissions-heading" className="section-heading">
+                Spaces of Quiet Permanence
+              </h2>
+            </div>
+
+            <div
+              className="commissions-filters"
+              role="group"
+              aria-label="Filter commissions by category"
+            >
+              {COMMISSION_CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className="commission-filter-btn"
+                  aria-pressed={activeCategory === category}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className={
+              activeCategory === 'ALL'
+                ? 'commissions-grid commissions-grid-asymmetric'
+                : 'commissions-grid'
+            }
+          >
+            {visibleCommissions.map((commission) => (
+              <article
+                key={commission.id}
+                className={
+                  commission.featured && activeCategory === 'ALL'
+                    ? 'commission-card commission-card-featured'
+                    : 'commission-card'
+                }
+              >
+                <div className="commission-card-media">
                   <img
-                    src={content.tile2Image}
-                    alt={content.tile2ImageAlt}
-                    width="400"
-                    height="400"
+                    src={commission.image}
+                    alt={commission.imageAlt}
+                    width="800"
+                    height="560"
+                    loading="lazy"
                   />
-                )}
+                </div>
+                <div className="commission-card-body">
+                  <p className="commission-meta">{commission.meta}</p>
+                  <h3 className="commission-title">{commission.title}</h3>
+                  <p className="commission-subtitle">{commission.subtitle}</p>
+                  <Link className="commission-link" to={commission.to}>
+                    View Monograph
+                    <span aria-hidden="true"> &#8594;</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Materiality — The Atelier Palette */}
+      <section id="materiality" className="materiality-section" aria-labelledby="materiality-heading">
+        <div className="studio-section-inner">
+          <div className="section-header-split">
+            <div>
+              <p className="section-kicker">04 / Materiality</p>
+              <h2 id="materiality-heading" className="section-heading">
+                The Atelier Palette
+              </h2>
+            </div>
+            <p className="section-intro">
+              Every interior is composed from honest, living surfaces selected to deepen in patina
+              and stillness over decades.
+            </p>
+          </div>
+
+          <div className="materiality-grid">
+            {ATELIER_MATERIALS.map((material) => (
+              <article key={material.number} className="material-card">
+                <div className="material-card-media">
+                  <img
+                    src={material.image}
+                    alt={material.imageAlt}
+                    width="480"
+                    height="600"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="material-card-body">
+                  <p className="material-number">{material.number}</p>
+                  <h3 className="material-title">{material.title}</h3>
+                  <p className="material-description">{material.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: The Journal — Essays & Studies */}
+      <section id="journal-preview" className="journal-section" aria-labelledby="journal-heading">
+        <div className="studio-section-inner">
+          <div className="section-header-split">
+            <div>
+              <p className="section-kicker section-kicker-stone">05 / The Journal</p>
+              <h2 id="journal-heading" className="section-heading">
+                Essays &amp; Studies
+              </h2>
+            </div>
+            <Link className="journal-all-link" to="/articles">
+              Explore the Journal
+              <span aria-hidden="true"> &#8594;</span>
+            </Link>
+          </div>
+
+          <div className="journal-grid">
+            <article className="journal-study-card journal-study-featured">
+              <div className="journal-study-media">
+                <img
+                  src={JOURNAL_STUDIES.featured.image}
+                  alt={JOURNAL_STUDIES.featured.imageAlt}
+                  width="800"
+                  height="540"
+                  loading="lazy"
+                />
               </div>
-              {headerLoading ? (
-                <span className="header-tile-skeleton header-label-skeleton" aria-hidden="true" />
-              ) : (
-                <p className="archive-tile-label">{content.tile2Text}</p>
-              )}
-            </figure>
+              <div className="journal-study-body">
+                <p className="journal-study-meta">{JOURNAL_STUDIES.featured.meta}</p>
+                <h3 className="journal-study-title">
+                  <Link to={JOURNAL_STUDIES.featured.to}>{JOURNAL_STUDIES.featured.title}</Link>
+                </h3>
+                <p className="journal-study-excerpt">{JOURNAL_STUDIES.featured.excerpt}</p>
+                <Link className="journal-read-link" to={JOURNAL_STUDIES.featured.to}>
+                  Read Essay
+                  <span aria-hidden="true"> &#8594;</span>
+                </Link>
+              </div>
+            </article>
+
+            <div className="journal-secondary-stack">
+              {JOURNAL_STUDIES.secondary.map((study) => (
+                <article key={study.title} className="journal-study-card journal-study-secondary">
+                  <div className="journal-study-media">
+                    <img
+                      src={study.image}
+                      alt={study.imageAlt}
+                      width="400"
+                      height="300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="journal-study-body">
+                    <p className="journal-study-meta">{study.meta}</p>
+                    <h3 className="journal-study-title">
+                      <Link to={study.to}>{study.title}</Link>
+                    </h3>
+                    <p className="journal-study-excerpt">{study.excerpt}</p>
+                    <Link className="journal-read-link" to={study.to}>
+                      Read Study
+                      <span aria-hidden="true"> &#8594;</span>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Private Commissions CTA */}
+      <section className="commissions-cta-section" aria-labelledby="commissions-cta-heading">
+        <div className="commissions-cta-frame">
+          <p className="commissions-cta-kicker">Private Commissions</p>
+          <h2 id="commissions-cta-heading" className="commissions-cta-heading">
+            Initiate a Private Commission
+          </h2>
+          <p className="commissions-cta-copy">
+            We undertake a select number of residential architecture, historic restoration, and
+            curatorial commissions across London, the Cotswolds, and France each year.
+          </p>
+          <div className="commissions-cta-actions">
+            <Link className="commissions-cta-primary" to="/contact">
+              Enquire with the Atelier
+            </Link>
+            <a
+              className="commissions-cta-secondary"
+              href="https://www.lecrinmaison.co.uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit L&apos;Écrin Maison Archive
+            </a>
           </div>
         </div>
       </section>
@@ -124,16 +384,19 @@ function HomeLanding({
 
 HomeLanding.propTypes = {
   headerContent: PropTypes.shape({
-    description: PropTypes.string.isRequired,
+    description: PropTypes.string,
     heroImage: PropTypes.string.isRequired,
     heroImageAlt: PropTypes.string.isRequired,
-    tile1Image: PropTypes.string.isRequired,
-    tile1ImageAlt: PropTypes.string.isRequired,
-    tile1Text: PropTypes.string.isRequired,
-    tile1Caption: PropTypes.string,
-    tile2Image: PropTypes.string.isRequired,
-    tile2ImageAlt: PropTypes.string.isRequired,
-    tile2Text: PropTypes.string.isRequired,
+    disciplines: PropTypes.arrayOf(
+      PropTypes.shape({
+        number: PropTypes.string.isRequired,
+        image: PropTypes.string.isRequired,
+        imageAlt: PropTypes.string.isRequired,
+        title: PropTypes.string.isRequired,
+        description: PropTypes.string.isRequired,
+        clientProject: PropTypes.string.isRequired,
+      })
+    ).isRequired,
     isFromWix: PropTypes.bool,
   }),
   headerLoading: PropTypes.bool,
