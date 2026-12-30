@@ -9,7 +9,7 @@ async function waitForArticlesReady (page: Page): Promise<void> {
 }
 
 test.describe('Articles (/articles)', () => {
-  test('header "Articles" link navigates to /articles and has no UI link to /architecture', async ({ page }) => {
+  test('header "Journal" link navigates to /articles and has no UI link to /architecture', async ({ page }) => {
     await page.goto('/')
     await waitForLoadingToFinish(page)
     await revealPrimaryNav(page)
@@ -18,7 +18,7 @@ test.describe('Articles (/articles)', () => {
 
     const articlesLink = page.locator('.app-nav-right a[href="/articles"]')
     await expect(articlesLink).toBeVisible()
-    await expect(articlesLink).toContainText('Articles')
+    await expect(articlesLink).toContainText('Journal')
 
     await articlesLink.click()
     await expect(page).toHaveURL(/\/articles$/)
