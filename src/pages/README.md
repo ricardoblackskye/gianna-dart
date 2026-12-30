@@ -1,26 +1,21 @@
 # Pages Module
 
 ## Overview
-`src/pages/` provides the top-level route views rendered within the application's root layout `<Outlet />`. Each page manages its respective route parameters, query strings, document head SEO metadata via `react-helmet-async`, and page-level sorting or filtering states.
+`src/pages/` provides the top-level route views rendered within the application's root layout `<Outlet />`. Each page manages its respective route parameters, query strings, and document head SEO metadata via `react-helmet-async`.
 
 ## Interface
-- `HomePage`: Component in [`HomePage.jsx`](./HomePage.jsx). Main storefront with search, category filtering, sorting, pagination, and `schema.org/ItemList` JSON-LD structured data. Mounted at `/`.
-- `CategoryPage`: Component in [`CategoryPage.jsx`](./CategoryPage.jsx). Filtered catalog view with breadcrumb navigation and structured metadata. Mounted at `/category/:categoryName`.
-- `ProductPageWrapper`: Component in [`ProductPageWrapper.jsx`](./ProductPageWrapper.jsx). Route bridge extracting products and cart actions from router outlet context and delegating to `ProductPage`. Mounted at `/products/:slug`.
-- `OrderHistory`: Component in [`OrderHistory.jsx`](./OrderHistory.jsx). Order list view for members querying `queryOrders` via Wix Checkout Service. Mounted at `/orders`.
-- `AboutPage`: Component in [`AboutPage.jsx`](./AboutPage.jsx). CMS-driven company information page querying Wix CMS `AboutUs` collection. Mounted at `/about`.
-- `ArchitecturePage`: Component in [`ArchitecturePage.jsx`](./ArchitecturePage.jsx). Interactive architecture documentation viewer parsing `ARCHITECTURE.md` and rendering Mermaid diagrams via CDN module loader. Mounted at `/architecture`.
+- `HomePage`: Component in [`HomePage.jsx`](./HomePage.jsx). Home route slot rendered beneath `HomeLanding` at `/`.
+- `AboutPage`: Component in [`AboutPage.jsx`](./AboutPage.jsx). CMS-driven company and team page querying `AboutLEcrinMaison` and `AboutUs`. Mounted at `/about`.
+- `ArticlesPage`: Component in [`ArticlesPage.jsx`](./ArticlesPage.jsx). Articles index with featured latest article, category filtering, and paginated archive querying the existing Gianna D'Art Wix site. Mounted at `/articles`.
+- `ArticleDetailPage`: Component in [`ArticleDetailPage.jsx`](./ArticleDetailPage.jsx). Individual article detail view with breadcrumbs and category navigation. Mounted at `/articles/:slug`.
+- `ContactPage`: Component in [`ContactPage.jsx`](./ContactPage.jsx). Accessible enquiry form submitting to `/api/wix-contact`. Mounted at `/contact`.
+- `FooterContentPage`: Component in [`FooterContentPage.jsx`](./FooterContentPage.jsx). CMS-driven policy/legal pages (`Terms and Conditions`, `Privacy`, `Returns Policy`).
+- `ArchitecturePage`: Component in [`ArchitecturePage.jsx`](./ArchitecturePage.jsx). Interactive architecture documentation viewer parsing `ARCHITECTURE.md` and rendering Mermaid diagrams. Mounted at `/architecture`.
 - `ReleasenotesPage`: Component in [`ReleasenotesPage.jsx`](./ReleasenotesPage.jsx). Formatted changelog view rendering repository `releasenotes.md`. Mounted at `/releasenotes`.
 
 ## Invariants
-- Every route updates page title, canonical link, OpenGraph tags, and structured data via `<Helmet>`.
-- Category changes and pagination state changes trigger smooth scrolling to top (`window.scrollTo({ top: 0, behavior: 'smooth' })`).
-- Search term inputs on `HomePage` synchronize with URL query parameters (`?search=...`).
-
-## Side Effects
-- Mutates browser history and URL search params via `react-router-dom`.
-- Dynamic script injection for Mermaid CDN library in `ArchitecturePage`.
-- Smooth scrolling invocations on window object.
+- Every route updates page title, canonical link, and metadata via `<Helmet>`.
+- Single `<h1>` accessibility is preserved across all routes (owned by the header brand wordmark).
 
 ## Verification
 - Run: `npm test`
