@@ -1,0 +1,568 @@
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Breakpoint reference (px = CSS px, DR = device-resolution independent):
+   phone 479↓ | tablet 480–768 | small-desktop 769–1024 | desktop 1025↑
+   NOTE: CSS custom properties are not valid inside @media conditions, so the
+   px values are duplicated here and in ProductList.css on purpose — these four
+   numbers are the single source of truth for the page shell. The hamburger
+   breakpoint is 640px (below) so tablets at 768px keep the inline nav per #108. */
+@media (width <= 768px) {
+  .app {
+    padding: 1rem;
+  }
+}
+
+/* ================= #420 — Blue header bar (design: issue #420 mock) ================= */
+
+.app-header {
+  background-color: var(--color-header-bar);
+  color: var(--color-linen);
+}
+
+.app-header-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: 'left brand right';
+  align-items: center;
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.6rem 2rem;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.app-nav-left {
+  grid-area: left;
+  justify-self: start;
+}
+
+.app-header-right {
+  grid-area: right;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.app-header-brand {
+  grid-area: brand;
+  display: flex;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-header-brand:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.app-header h1 {
+  font-size: clamp(1.75rem, 7vw, 3.5rem);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.brand-wordmark-heading {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.brand-wordmark {
+  display: block;
+  width: clamp(150px, 24vw, 300px);
+  height: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Stylelint no-descending-specificity: keep all (0, 1, 1) anchor rules
+   above any (0, 2, 1) anchor pseudo-class rules in root scope. */
+.app-nav a {
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--color-linen);
+  opacity: 0.92;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.breadcrumb a {
+  color: var(--color-accent-link);
+  text-decoration: none;
+  font-family: var(--font-secondary);
+  overflow-wrap: anywhere;
+}
+
+.footer-nav a {
+  font-family: var(--font-secondary);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+
+  /* #420: the footer shares the header bar's navy, so its links take the bar's light ink */
+  color: var(--color-linen);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.app-nav a:hover,
+.app-nav a:focus-visible {
+  color: var(--color-gold-light);
+  opacity: 1;
+}
+
+.app-nav a:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+  text-decoration: underline;
+}
+
+.breadcrumb a:focus-visible {
+  outline: 2px solid var(--color-gold-hover);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  color: var(--color-gold-light);
+  text-decoration: underline;
+}
+
+.footer-nav a:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.nav-toggle {
+  display: none;
+  grid-area: toggle;
+  margin: 0;
+  background: transparent;
+  border: 1px solid rgb(239 233 220 / 55%);
+  color: var(--color-linen);
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: var(--color-gold-light);
+  color: var(--color-header-bar);
+  border-color: var(--color-gold-light);
+}
+
+.nav-toggle:focus,
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+/* Cart ("Basket (N)") control in the header bar (#420) — always visible: it
+   opens the cart drawer on <=768px and mirrors the sticky sidebar on desktop.
+   Defined before the header @media breakpoints so responsive overrides take effect. */
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-linen);
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.cart-btn:hover {
+  background: transparent;
+  color: var(--color-gold-light);
+  opacity: 1;
+}
+
+.cart-btn:focus,
+.cart-btn:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Narrow-desktop single-row transition: widen side padding and tighten link
+   gaps/wordmark slightly so adjacent nav links retain clearance right above 1180px. */
+@media (width >= 1181px) and (width <= 1260px) {
+  .app-header-bar {
+    padding: 0.6rem 1.5rem;
+  }
+
+  .app-nav,
+  .app-header-right {
+    gap: 1.15rem;
+  }
+
+  .brand-wordmark {
+    width: clamp(150px, 21vw, 260px);
+  }
+}
+
+/* Between 1180px and the 640px hamburger, all six nav items cannot share a single
+   row beside the centered wordmark without colliding (#423 2a). Stack the gold
+   wordmark on its own top row and center the combined link row underneath it. */
+@media (width >= 641px) and (width <= 1180px) {
+  .app-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.55rem 1.25rem;
+    padding: 0.65rem 1.25rem;
+  }
+
+  .app-header-brand {
+    order: -1;
+    flex: 0 0 100%;
+  }
+
+  .app-nav,
+  .app-header-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 1.25rem;
+  }
+
+  .app-nav a,
+  .cart-btn {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-wordmark {
+    width: clamp(160px, 24vw, 240px);
+  }
+}
+
+@media (width >= 641px) and (width <= 768px) {
+  .app-header-bar {
+    gap: 0.5rem 0.85rem;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .app-nav,
+  .app-header-right {
+    gap: 0.4rem 0.85rem;
+  }
+
+  .app-nav a,
+  .cart-btn {
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+  }
+
+  .brand-wordmark {
+    width: clamp(145px, 24vw, 200px);
+  }
+}
+
+/* Hamburger breakpoint = 640px (documented above). At 641–768px the nav stays
+   inline; below 640px it collapses behind the toggle button (#108 decision). */
+@media (width <= 640px) {
+  .app-header-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'toggle brand .'
+      'navleft navleft navleft'
+      'navright navright navright';
+    column-gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .app-header-brand {
+    min-width: 0;
+  }
+
+  .brand-wordmark {
+    width: clamp(96px, 32vw, 160px);
+    max-width: 100%;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .app-header-right {
+    display: contents;
+  }
+
+  .app-nav {
+    display: none;
+  }
+
+  .app-nav[data-open='true'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem 0;
+  }
+
+  .app-nav-left {
+    grid-area: navleft;
+    justify-self: stretch;
+  }
+
+  .app-nav-right {
+    grid-area: navright;
+    justify-self: stretch;
+  }
+
+  .cart-btn {
+    grid-area: basket;
+    justify-self: end;
+    padding: 0.35rem 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.page-section {
+  min-width: 0;
+}
+
+.page-section h2 {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loading,
+.error {
+  padding: 2rem;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.loading {
+  background-color: rgb(178 148 91 / 12%);
+}
+
+.error {
+  background-color: rgb(255 100 100 / 10%);
+}
+
+@media (prefers-color-scheme: light) {
+  .error {
+    color: #7f1d1d; /* dark red — sufficient contrast on light (#efe9dc) background */
+  }
+}
+
+@media (width <= 968px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cart-section {
+    order: -1;
+  }
+}
+
+/* Backdrop overlay shown behind the drawer when open (click to dismiss). */
+.cart-backdrop {
+  display: none;
+}
+
+.cart-badge {
+  display: inline;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+@media (width <= 768px) {
+  /* Cart becomes a slide-over drawer from the right edge. The sidebar's sticky
+     behaviour (from .cart in Cart.css) is overridden here: the aside is taken
+     out of flow and parked off-screen, sliding in when data-drawer-open=true.
+     `visibility: hidden` when closed keeps it out of the tab order and the
+     accessibility tree (and makes the playwright toBeHidden() assertion true),
+     while a transition on transform gives the slide animation. */
+  .cart-section {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    width: min(85vw, 360px);
+    z-index: 1000;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    overflow-y: auto;
+    box-shadow: -8px 0 24px rgb(0 0 0 / 30%);
+  }
+
+  .cart-section[data-drawer-open='true'] {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s;
+
+    /* Must sit ABOVE the backdrop (z-index: 999) so its controls remain
+       clickable. The aside is rendered before .cart-backdrop in the DOM, so
+       without this the backdrop would intercept pointer events over the panel. */
+    z-index: 1001;
+  }
+
+  /* Backdrop only renders (in JSX) and shows when the drawer is open. */
+  .cart-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgb(0 0 0 / 50%);
+    opacity: 1;
+  }
+}
+
+.app-footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  margin-top: 3rem;
+
+  /* #420: the footer tile takes the header bar's navy (#122438) with light linen ink */
+  background-color: var(--color-header-bar);
+  border-top: 2px solid var(--color-gold);
+  border-radius: 4px;
+  color: var(--color-linen);
+  font-size: 0.9rem;
+  overflow-wrap: break-word;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.footer-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer-nav-sep {
+  color: var(--color-gold-light);
+  opacity: 0.65;
+  user-select: none;
+}
+
+/* Background-refresh progress bar */
+.refresh-bar {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-gold);
+  animation: refresh-sweep 1.4s ease-in-out infinite;
+  z-index: 9999;
+}
+
+@keyframes refresh-sweep {
+  0% {
+    width: 0%;
+    opacity: 1;
+  }
+
+  60% {
+    width: 80%;
+    opacity: 1;
+  }
+
+  100% {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
+/* Breadcrumbs (shared between pages) */
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+.breadcrumb li {
+  min-width: 0;
+}
+
+.breadcrumb li:not(:last-child)::after {
+  content: '›';
+  margin-left: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.breadcrumb li[aria-current="page"] {
+  color: var(--color-text-muted);
+}

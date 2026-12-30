@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Typography — L'Écrin Maison editorial serif + tracked uppercase sans */
+  --font-display: 'Cormorant Garamond', 'EB Garamond', 'Garamond', serif;
+  --font-primary: 'EB Garamond', 'Cormorant Garamond', 'Garamond', 'Baskerville', serif;
+  --font-secondary: 'Montserrat', 'Lato', 'Gill Sans', sans-serif;
+
+  /* Official Brand Colour Palette (#415) */
+  --color-forest-slate: #2a332e;
+  --color-gold: #b2945b;
+  --color-gold-hover: #977942;
+  --color-gold-light: #cbb17e;
+  --color-linen: #efe9dc;
+  --color-charcoal: #1c1e1f;
+  --color-stone: #d8d1c4;
+
+  /* Editorial surfaces (#420 — the blue header mock, issue #420) */
+  --color-header-bar: #122438;
+  --color-quote-band: #f6f2e7;
+
+  /* Semantic Canvas Tokens (adapt between Light Linen and Dark Charcoal) */
+  --color-bg: var(--color-linen);
+  --color-text: var(--color-charcoal);
+  --color-text-heading: var(--color-forest-slate);
+  --color-text-muted: #4a4f4c;
+  --color-border: var(--color-tile-border);
+  --color-accent-link: #5c4300;
+
+  /* Invariant Warm Stone Tile Tokens (#417 — shared across light & dark OS modes) */
+  --color-surface: var(--color-stone);
+  --color-surface-subtle: rgb(42 51 46 / 8%);
+  --color-tile-text: var(--color-charcoal);
+  --color-tile-heading: var(--color-forest-slate);
+  --color-tile-muted: #4a4f4c;
+  --color-tile-accent: #5c4300;
+  --color-tile-border: #bfb6a6;
+
+  /* Responsive breakpoint scale (px) — documentation reference */
+  --bp-phone-max: 479px;
+  --bp-hamburger-max: 640px;
+  --bp-tablet-max: 768px;
+  --bp-sm-desktop-max: 1024px;
+
+  /* Base rendering */
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: light dark;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Headers use editorial display serif */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-heading);
+}
+
+/* UI controls use tracked sans-serif */
+button,
+input,
+select,
+nav,
+.ui-element {
+  font-family: var(--font-secondary);
+}
+
+/* Brand button styling — Forest Slate anchor with Antique Brass Gold finish */
+button {
+  border-radius: 4px;
+  border: 1.5px solid var(--color-forest-slate);
+  padding: 0.6em 1.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: transparent;
+  color: var(--color-forest-slate);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+button:hover {
+  background-color: var(--color-forest-slate);
+  color: var(--color-linen);
+  border-color: var(--color-forest-slate);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid var(--color-gold-hover);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--color-charcoal);
+    --color-text: var(--color-linen);
+    --color-text-heading: var(--color-linen);
+    --color-text-muted: var(--color-stone);
+    --color-border: rgb(178 148 91 / 30%);
+    --color-accent-link: var(--color-gold-light);
+  }
+
+  button {
+    color: var(--color-gold-light);
+    border-color: var(--color-gold);
+  }
+
+  button:hover {
+    background-color: var(--color-gold);
+    color: var(--color-charcoal);
+    border-color: var(--color-gold);
+  }
+
+  button:focus,
+  button:focus-visible {
+    outline-color: var(--color-gold-light);
+  }
+}

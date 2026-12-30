@@ -1,0 +1,318 @@
+.about-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.about-page .about-heading {
+  font-size: 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-text-heading);
+  margin-bottom: 2rem;
+  letter-spacing: 0.3px;
+}
+
+.about-refreshing {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-left: 0.75rem;
+  vertical-align: middle;
+}
+
+/* Loading skeleton */
+.about-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.about-loading .skeleton {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-linen) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+.skeleton-title {
+  height: 2.5rem;
+  width: 40%;
+}
+
+.skeleton-text {
+  height: 1rem;
+  width: 100%;
+}
+
+.skeleton-text.short {
+  width: 70%;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Error state */
+.about-error {
+  padding: 2rem;
+  background: rgb(185 28 28 / 8%);
+  border: 1px solid rgb(185 28 28 / 30%);
+  border-radius: 8px;
+  color: #991b1b;
+}
+
+.about-error h2 {
+  margin-bottom: 0.5rem;
+}
+
+/* Company top details card (#431 — Warm Stone editorial surface with dark tile ink) */
+.about-company {
+  background: var(--color-surface);
+  border: 1px solid var(--color-tile-border);
+  border-top: 2px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 3rem;
+  color: var(--color-tile-text);
+}
+
+.about-company-image {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--color-tile-border);
+}
+
+.about-company-title {
+  font-size: 2rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-tile-heading);
+  margin: 0 0 0.75rem;
+}
+
+.about-company-description {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-tile-muted);
+  margin: 0 0 1.25rem;
+}
+
+.about-company-body {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-tile-text);
+}
+
+.about-company-body h2,
+.about-company-body h3,
+.about-company-body h4 {
+  font-family: var(--font-display);
+  color: var(--color-tile-heading);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.about-company-body p:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+.about-company-body ul,
+.about-company-body ol {
+  margin: 0.75rem 0 1rem 1.5rem;
+}
+
+.about-company-body a {
+  color: var(--color-tile-accent);
+  text-decoration: underline;
+}
+
+.about-company-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+
+/* Content items */
+.about-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.about-item {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 3rem;
+}
+
+.about-item:last-child {
+  border-bottom: none;
+}
+
+.about-item-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.about-owner-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin-bottom: 1.5rem;
+  border: 3px solid var(--color-gold);
+}
+
+.about-owner-name {
+  font-size: 1.8rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-text-heading);
+  margin-bottom: 1rem;
+}
+
+.about-item h2 {
+  font-size: 1.8rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-text-heading);
+  margin-bottom: 1rem;
+}
+
+.about-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.about-meta dt {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  padding-top: 0.1rem;
+}
+
+.about-meta dd {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.about-meta a {
+  color: var(--color-accent-link);
+}
+
+.about-item-body {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.about-item-body p:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+/* Empty state */
+.about-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Raw field debug view (development only) */
+.about-debug {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-tile-border);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--color-tile-text);
+  overflow-x: auto;
+}
+
+.about-debug summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.about-debug pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* Collapsible bio section */
+.about-bio {
+  margin-top: 0.75rem;
+}
+
+.about-bio summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-accent-link);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.about-bio summary::before {
+  content: '\25B6';
+  font-size: 0.65em;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.about-bio[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.about-bio .about-item-body {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .about-error {
+    background: rgb(220 38 38 / 12%);
+    border-color: rgb(248 113 113 / 40%);
+    color: #fecaca;
+  }
+}
+
+@media (width <= 768px) {
+  .about-company {
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-company-title {
+    font-size: 1.6rem;
+  }
+
+  .about-page h1 {
+    font-size: 1.8rem;
+  }
+
+  .about-item h2 {
+    font-size: 1.4rem;
+  }
+}

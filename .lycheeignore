@@ -1,0 +1,20 @@
+# Lychee ignore configuration
+# https://lychee.cli.rs/usage/ignore/
+
+# Private repository CI action runs and issue links that 404 for unauthenticated requests
+https://github.com/ricardoblackskye/WebFeedPOC/actions/
+https://github.com/ricardoblackskye/WebFeedPOC/issues/
+
+# Placeholder vendor and demonstration domains
+https://yoursite.wix.com/
+https://www.antiquesmarketplace.co.uk/
+https://www.lecrinmaison.co.uk/
+
+# Root-relative HTML links in static template check
+/vite.svg
+/favicon.svg
+https://www.patreon.com/feross
+
+# Remote webhook endpoints that return 405 Method Not Allowed for GET/HEAD checks
+https://agent-eve-gold.vercel.app/api/github/webhook
+https://agent-eve-gold.vercel.app/
