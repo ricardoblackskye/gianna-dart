@@ -63,6 +63,12 @@
   },
   "overrides": {
     "source-map-js": "1.2.2",
-    "i18next": "^26.3.4"
+    "i18next": "^26.3.4",
+    "@eslint/eslintrc": {
+      "js-yaml": "^4.3.3"
+    },
+    "yaml-lint": {
+      "js-yaml": "^4.3.3"
+    }
   }
 }

@@ -217,19 +217,22 @@ describe('Homepage responsive layout', () => {
   })
 })
 
-describe('Wix HeaderJewelBox top-tile wiring', () => {
+describe('Wix HeaderTile top-tile wiring', () => {
   const landingCss = read('src/components/HomeLanding.css')
   const contentService = read('src/services/wixContentService.js')
   const headerDefaults = read('src/data/headerJewelBox.js')
 
-  it('queries HeaderJewelBox and maps topTileMainImage, image, image2 and description fields', () => {
-    expect(contentService).toContain("fetchCollection('HeaderJewelBox')")
+  it('queries HeaderTile and maps topTileMainImage, image1, image2 and description fields', () => {
+    expect(contentService).toContain("fetchCollection('HeaderTile')")
     expect(headerDefaults).toContain('row.topTileMainImage')
-    expect(headerDefaults).toContain('row.image')
+    expect(headerDefaults).toContain('row.topTileImage1AltText')
+    expect(headerDefaults).toContain('row.image1')
+    expect(headerDefaults).toContain('row.image1AltTag')
+    expect(headerDefaults).toContain('row.image1Text')
     expect(headerDefaults).toContain('row.image2')
-    expect(headerDefaults).toContain('row.description')
-    expect(headerDefaults).toContain('row.image1Text1')
+    expect(headerDefaults).toContain('row.image2AltTag')
     expect(headerDefaults).toContain('row.image2Text')
+    expect(headerDefaults).toContain('row.description')
   })
 
   it('frames .archive-tile-media img at 1 / 1 aspect-ratio', () => {

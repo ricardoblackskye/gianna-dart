@@ -8,7 +8,7 @@ This brochure site connects to **two distinct headless Wix sites** so content ma
 - **Backend (Cloudflare Worker / local dev) env var:** `WIX_CONTENT_CLIENT_ID`
 - **Service helpers (`src/services/wixContentService.js`):**
   - `fetchCollection(collectionId)`
-  - `fetchHeaderJewelBox()` → `HeaderJewelBox`
+  - `fetchHeaderJewelBox()` → `HeaderTile`
   - `fetchAboutUs()` → `AboutUs`
   - `fetchAboutLEcrinMaison()` → `AboutLEcrinMaison`
   - `fetchFooterPages()` → `FooterPages`

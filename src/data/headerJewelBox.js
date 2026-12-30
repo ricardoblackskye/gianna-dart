@@ -40,13 +40,13 @@ export function normalizeHeaderJewelBox (items) {
   return {
     description: cleanText(row.description, DEFAULT_HEADER_JEWEL_BOX.description),
     heroImage: cleanImage(row.topTileMainImage, DEFAULT_HEADER_JEWEL_BOX.heroImage),
-    heroImageAlt: cleanText(row.image1Text, DEFAULT_HEADER_JEWEL_BOX.heroImageAlt),
-    tile1Image: cleanImage(row.image, DEFAULT_HEADER_JEWEL_BOX.tile1Image),
-    tile1ImageAlt: cleanText(row.imageAltText, DEFAULT_HEADER_JEWEL_BOX.tile1ImageAlt),
-    tile1Text: cleanText(row.image1Text1, DEFAULT_HEADER_JEWEL_BOX.tile1Text),
+    heroImageAlt: cleanText(row.topTileImage1AltText, DEFAULT_HEADER_JEWEL_BOX.heroImageAlt),
+    tile1Image: cleanImage(row.image1, DEFAULT_HEADER_JEWEL_BOX.tile1Image),
+    tile1ImageAlt: cleanText(row.image1AltTag, DEFAULT_HEADER_JEWEL_BOX.tile1ImageAlt),
+    tile1Text: cleanText(row.image1Text, DEFAULT_HEADER_JEWEL_BOX.tile1Text),
     tile1Caption: null,
     tile2Image: cleanImage(row.image2, DEFAULT_HEADER_JEWEL_BOX.tile2Image),
-    tile2ImageAlt: cleanText(row.image2AltText, DEFAULT_HEADER_JEWEL_BOX.tile2ImageAlt),
+    tile2ImageAlt: cleanText(row.image2AltTag, DEFAULT_HEADER_JEWEL_BOX.tile2ImageAlt),
     tile2Text: cleanText(row.image2Text, DEFAULT_HEADER_JEWEL_BOX.tile2Text),
     isFromWix: true
   }

@@ -100,10 +100,10 @@ export async function fetchFooterPages() {
 }
 
 /**
- * Fetches the "HeaderJewelBox" CMS collection from the primary (new) headless Wix site.
+ * Fetches the "HeaderTile" CMS collection from the primary (new) headless Wix site.
  */
 export async function fetchHeaderJewelBox() {
-  return fetchCollection('HeaderJewelBox')
+  return fetchCollection('HeaderTile')
 }
 
 /**
