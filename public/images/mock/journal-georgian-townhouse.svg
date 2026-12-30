@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Restored Georgian townhouse interior elevation">
+  <rect width="480" height="360" fill="#f6f2e7"/>
+  <rect x="0" y="274" width="480" height="86" fill="#d8d1c4"/>
+  <!-- Cornice & dado -->
+  <line x1="0" y1="42" x2="480" y2="42" stroke="#bfb6a6" stroke-width="3"/>
+  <line x1="0" y1="220" x2="480" y2="220" stroke="#977942" stroke-width="1.5"/>
+  <!-- Sash window & panelled shutters -->
+  <rect x="156" y="70" width="168" height="204" fill="#efe9dc" stroke="#122438" stroke-width="2.5"/>
+  <line x1="240" y1="70" x2="240" y2="274" stroke="#122438" stroke-width="2"/>
+  <line x1="156" y1="172" x2="324" y2="172" stroke="#122438" stroke-width="2"/>
+  <rect x="104" y="70" width="44" height="204" fill="#d8d1c4" stroke="#4a4f4c" stroke-width="1.5"/>
+  <rect x="332" y="70" width="44" height="204" fill="#d8d1c4" stroke="#4a4f4c" stroke-width="1.5"/>
+</svg>

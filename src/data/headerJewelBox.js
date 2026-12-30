@@ -1,16 +1,35 @@
-import { resolveWixImageUrl } from '../utils/helpers'
+import { resolveWixImageUrl, stripHtml } from '../utils/helpers'
 
 export const DEFAULT_HEADER_JEWEL_BOX = {
   description: '“An écrin is a jewel box—a sanctuary for things that endure.”',
   heroImage: '/images/mock/hero-living-archive.svg',
   heroImageAlt: 'A terracotta urn and two candlesticks on a stone ledge beside a sunlit window',
-  tile1Image: '/images/mock/tile-textile-archive.svg',
-  tile1ImageAlt: 'Folded 18th century French linen and hemp textiles',
-  tile1Text: '02 · The Textile Archive',
-  tile1Caption: '18th Century French Linen\n& Hemp Textiles',
-  tile2Image: '/images/mock/tile-earthenware.svg',
-  tile2ImageAlt: 'Terracotta amphora on a pale stone ledge',
-  tile2Text: '03 · Earthenware & Clay',
+  disciplines: [
+    {
+      number: '01',
+      image: '/images/mock/discipline-architecture.svg',
+      imageAlt: 'Interior architecture study featuring vaulted stone arches',
+      title: 'Interior Architecture',
+      description: 'Structural reconfigurations, spatial planning, and bespoke architectural joinery crafted to honour the enduring bones of historic buildings.',
+      clientProject: 'Belgravia Townhouse'
+    },
+    {
+      number: '02',
+      image: '/images/mock/discipline-restoration.svg',
+      imageAlt: 'Historic restoration study with carved limestone mantel and panelling',
+      title: 'Historic Restoration',
+      description: 'Sensitive conservation of Georgian, Victorian, and provincial French architecture using lime plaster, reclaimed stone, and heritage craft.',
+      clientProject: 'The Manoir Restoration'
+    },
+    {
+      number: '03',
+      image: '/images/mock/discipline-curation.svg',
+      imageAlt: 'Art and object curation study with ceramic vessel and linen',
+      title: 'Art & Object Curation',
+      description: 'Sourcing 18th- and 19th-century antiques, textiles, and sculptural vessels—working closely with L’Écrin Maison’s living archive.',
+      clientProject: 'Provençal Bastide'
+    }
+  ],
   isFromWix: false
 }
 
@@ -20,8 +39,26 @@ function cleanText (value, fallback) {
   return trimmed.length > 0 ? trimmed : fallback
 }
 
+function cleanRichText (value, fallback) {
+  if (typeof value !== 'string') return fallback
+  const cleaned = stripHtml(value)
+  return cleaned.length > 0 ? cleaned : fallback
+}
+
 function cleanImage (value, fallback) {
   return resolveWixImageUrl(value) || fallback
+}
+
+function normalizeDiscipline (row, index, defaultCard) {
+  const slot = index + 1
+  return {
+    number: defaultCard.number,
+    image: cleanImage(row[`image${slot}`], defaultCard.image),
+    imageAlt: cleanText(row[`image${slot}AltTag`], defaultCard.imageAlt),
+    title: cleanText(row[`image${slot}Text`], defaultCard.title),
+    description: cleanRichText(row[`image${slot}Para`], defaultCard.description),
+    clientProject: cleanText(row[`image${slot}ClientProject`], defaultCard.clientProject)
+  }
 }
 
 export function normalizeHeaderJewelBox (items) {
@@ -41,13 +78,9 @@ export function normalizeHeaderJewelBox (items) {
     description: cleanText(row.description, DEFAULT_HEADER_JEWEL_BOX.description),
     heroImage: cleanImage(row.topTileMainImage, DEFAULT_HEADER_JEWEL_BOX.heroImage),
     heroImageAlt: cleanText(row.topTileImage1AltText, DEFAULT_HEADER_JEWEL_BOX.heroImageAlt),
-    tile1Image: cleanImage(row.image1, DEFAULT_HEADER_JEWEL_BOX.tile1Image),
-    tile1ImageAlt: cleanText(row.image1AltTag, DEFAULT_HEADER_JEWEL_BOX.tile1ImageAlt),
-    tile1Text: cleanText(row.image1Text, DEFAULT_HEADER_JEWEL_BOX.tile1Text),
-    tile1Caption: null,
-    tile2Image: cleanImage(row.image2, DEFAULT_HEADER_JEWEL_BOX.tile2Image),
-    tile2ImageAlt: cleanText(row.image2AltTag, DEFAULT_HEADER_JEWEL_BOX.tile2ImageAlt),
-    tile2Text: cleanText(row.image2Text, DEFAULT_HEADER_JEWEL_BOX.tile2Text),
+    disciplines: DEFAULT_HEADER_JEWEL_BOX.disciplines.map((defaultCard, index) =>
+      normalizeDiscipline(row, index, defaultCard)
+    ),
     isFromWix: true
   }
 }

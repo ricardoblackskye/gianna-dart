@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-label="Honed French limestone architectural slab study">
+  <rect width="400" height="520" fill="#d8d1c4"/>
+  <rect x="24" y="24" width="352" height="148" fill="#efe9dc" stroke="#bfb6a6" stroke-width="1.5"/>
+  <rect x="24" y="186" width="352" height="148" fill="#d8d1c4" stroke="#bfb6a6" stroke-width="1.5"/>
+  <rect x="24" y="348" width="352" height="148" fill="#bfb6a6" stroke="#977942" stroke-width="1"/>
+  <path d="M48 96 Q160 80 280 112 T360 98" fill="none" stroke="#bfb6a6" stroke-width="1.5" opacity="0.7"/>
+  <path d="M44 252 Q180 232 340 270" fill="none" stroke="#f6f2e7" stroke-width="1.5" opacity="0.6"/>
+  <path d="M52 418 Q200 398 348 432" fill="none" stroke="#efe9dc" stroke-width="1.5" opacity="0.5"/>
+</svg>

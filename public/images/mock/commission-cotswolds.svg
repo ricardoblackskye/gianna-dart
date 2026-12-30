@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Cotswolds Stone Orangery with arched bronze glazing">
+  <rect width="640" height="480" fill="#efe9dc"/>
+  <rect x="0" y="362" width="640" height="118" fill="#d8d1c4"/>
+  <!-- Dressed Cotswold ashlar piers -->
+  <rect x="40" y="64" width="54" height="298" fill="#d8d1c4" stroke="#977942" stroke-width="1.5"/>
+  <rect x="293" y="64" width="54" height="298" fill="#d8d1c4" stroke="#977942" stroke-width="1.5"/>
+  <rect x="546" y="64" width="54" height="298" fill="#d8d1c4" stroke="#977942" stroke-width="1.5"/>
+  <!-- Arched bronze-framed glazing -->
+  <path d="M94 362 L94 176 A99 99 0 0 1 293 176 L293 362 Z" fill="#f6f2e7" stroke="#2a332e" stroke-width="3"/>
+  <path d="M347 362 L347 176 A99 99 0 0 1 546 176 L546 362 Z" fill="#f6f2e7" stroke="#2a332e" stroke-width="3"/>
+  <line x1="194" y1="77" x2="194" y2="362" stroke="#2a332e" stroke-width="2"/>
+  <line x1="94" y1="226" x2="293" y2="226" stroke="#2a332e" stroke-width="2"/>
+  <line x1="446" y1="77" x2="446" y2="362" stroke="#2a332e" stroke-width="2"/>
+  <line x1="347" y1="226" x2="546" y2="226" stroke="#2a332e" stroke-width="2"/>
+  <!-- Parapet line -->
+  <rect x="30" y="42" width="580" height="22" fill="#bfb6a6" stroke="#4a4f4c" stroke-width="1.5"/>
+</svg>

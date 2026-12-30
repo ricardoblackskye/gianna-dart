@@ -5,7 +5,7 @@ import { DEFAULT_HEADER_JEWEL_BOX } from '../data/headerJewelBox'
 import { createQueryWrapper } from '../test-utils'
 import * as wixContentService from '../services/wixContentService'
 
-describe('useWixHeaderContent (#426)', () => {
+describe('useWixHeaderContent (Issue #5)', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     vi.unstubAllEnvs()
@@ -37,7 +37,7 @@ describe('useWixHeaderContent (#426)', () => {
     expect(spy).not.toHaveBeenCalled()
   })
 
-  it('exposes headerLoading=true while pending and resolves normalized Wix content on success', async () => {
+  it('exposes headerLoading=true while pending and resolves normalized 3-discipline Wix content on success', async () => {
     vi.stubEnv('VITE_WIX_CONTENT_CLIENT_ID', 'test-content-client-id')
     vi.spyOn(wixContentService, 'fetchHeaderJewelBox').mockResolvedValue([
       {
@@ -47,11 +47,20 @@ describe('useWixHeaderContent (#426)', () => {
         topTileMainImage: 'https://www.lecrinmaison.co.uk/media/hero.webp',
         topTileImage1AltText: 'Hero alt from Wix',
         image1: 'https://www.lecrinmaison.co.uk/media/tile1.webp',
-        image1AltTag: 'Tile 1 alt from Wix',
-        image1Text: '01 - The Textile Archive',
+        image1AltTag: 'Discipline 1 alt from Wix',
+        image1Text: 'Interior Architecture',
+        image1Para: '<p class="font_8">Spatial planning &amp; bespoke joinery.</p>',
+        image1ClientProject: 'Belgravia Townhouse',
         image2: 'https://www.lecrinmaison.co.uk/media/tile2.webp',
-        image2AltTag: 'Tile 2 alt from Wix',
-        image2Text: '02 - Earthenware & Clay',
+        image2AltTag: 'Discipline 2 alt from Wix',
+        image2Text: 'Historic Restoration',
+        image2Para: '<p class="font_8">Conservation of heritage residences.</p>',
+        image2ClientProject: 'The Manoir Restoration',
+        image3: 'https://www.lecrinmaison.co.uk/media/tile3.webp',
+        image3AltTag: 'Discipline 3 alt from Wix',
+        image3Text: 'Art & Object Curation',
+        image3Para: '<p class="font_8">18th-century antiques &amp; vessels.</p>',
+        image3ClientProject: 'Provençal Bastide',
       },
     ])
 
@@ -69,13 +78,32 @@ describe('useWixHeaderContent (#426)', () => {
       description: '“Live Wix Quote”',
       heroImage: 'https://www.lecrinmaison.co.uk/media/hero.webp',
       heroImageAlt: 'Hero alt from Wix',
-      tile1Image: 'https://www.lecrinmaison.co.uk/media/tile1.webp',
-      tile1ImageAlt: 'Tile 1 alt from Wix',
-      tile1Text: '01 - The Textile Archive',
-      tile1Caption: null,
-      tile2Image: 'https://www.lecrinmaison.co.uk/media/tile2.webp',
-      tile2ImageAlt: 'Tile 2 alt from Wix',
-      tile2Text: '02 - Earthenware & Clay',
+      disciplines: [
+        {
+          number: '01',
+          image: 'https://www.lecrinmaison.co.uk/media/tile1.webp',
+          imageAlt: 'Discipline 1 alt from Wix',
+          title: 'Interior Architecture',
+          description: 'Spatial planning & bespoke joinery.',
+          clientProject: 'Belgravia Townhouse',
+        },
+        {
+          number: '02',
+          image: 'https://www.lecrinmaison.co.uk/media/tile2.webp',
+          imageAlt: 'Discipline 2 alt from Wix',
+          title: 'Historic Restoration',
+          description: 'Conservation of heritage residences.',
+          clientProject: 'The Manoir Restoration',
+        },
+        {
+          number: '03',
+          image: 'https://www.lecrinmaison.co.uk/media/tile3.webp',
+          imageAlt: 'Discipline 3 alt from Wix',
+          title: 'Art & Object Curation',
+          description: '18th-century antiques & vessels.',
+          clientProject: 'Provençal Bastide',
+        },
+      ],
       isFromWix: true,
     })
   })

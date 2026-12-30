@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Architectural elevation drawing for Commission No. 042">
+  <rect width="600" height="400" fill="#efe9dc"/>
+  <rect x="24" y="24" width="552" height="352" fill="#f6f2e7" stroke="#bfb6a6" stroke-width="1.5"/>
+  <g stroke="#d8d1c4" stroke-width="1">
+    <line x1="24" y1="100" x2="576" y2="100"/>
+    <line x1="24" y1="200" x2="576" y2="200"/>
+    <line x1="24" y1="300" x2="576" y2="300"/>
+    <line x1="150" y1="24" x2="150" y2="376"/>
+    <line x1="300" y1="24" x2="300" y2="376"/>
+    <line x1="450" y1="24" x2="450" y2="376"/>
+  </g>
+  <!-- Main architectural elevation -->
+  <rect x="86" y="76" width="428" height="252" fill="none" stroke="#122438" stroke-width="2"/>
+  <line x1="72" y1="76" x2="528" y2="76" stroke="#122438" stroke-width="3"/>
+  <line x1="72" y1="328" x2="528" y2="328" stroke="#122438" stroke-width="2.5"/>
+  <!-- Left & right tall windows -->
+  <rect x="116" y="126" width="76" height="148" fill="#d8d1c4" stroke="#2a332e" stroke-width="1.5"/>
+  <line x1="154" y1="126" x2="154" y2="274" stroke="#2a332e" stroke-width="1"/>
+  <line x1="116" y1="196" x2="192" y2="196" stroke="#2a332e" stroke-width="1"/>
+  <rect x="408" y="126" width="76" height="148" fill="#d8d1c4" stroke="#2a332e" stroke-width="1.5"/>
+  <line x1="446" y1="126" x2="446" y2="274" stroke="#2a332e" stroke-width="1"/>
+  <line x1="408" y1="196" x2="484" y2="196" stroke="#2a332e" stroke-width="1"/>
+  <!-- Central arched doorway -->
+  <path d="M242 328 L242 186 A58 58 0 0 1 358 186 L358 328" fill="#d8d1c4" stroke="#122438" stroke-width="2"/>
+  <path d="M254 328 L254 190 A46 46 0 0 1 346 190 L346 328" fill="none" stroke="#977942" stroke-width="1.5"/>
+  <!-- Scale & datum marks -->
+  <line x1="86" y1="350" x2="514" y2="350" stroke="#7a5c1d" stroke-width="1.2"/>
+  <line x1="86" y1="344" x2="86" y2="356" stroke="#7a5c1d" stroke-width="1.2"/>
+  <line x1="300" y1="344" x2="300" y2="356" stroke="#7a5c1d" stroke-width="1.2"/>
+  <line x1="514" y1="344" x2="514" y2="356" stroke="#7a5c1d" stroke-width="1.2"/>
+</svg>

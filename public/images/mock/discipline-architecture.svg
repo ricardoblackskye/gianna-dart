@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Interior architecture study featuring vaulted stone arches">
+  <rect width="600" height="450" fill="#efe9dc"/>
+  <rect x="0" y="340" width="600" height="110" fill="#d8d1c4"/>
+  <rect x="52" y="40" width="496" height="300" fill="#f6f2e7" stroke="#bfb6a6" stroke-width="2"/>
+  <path d="M120 340 L120 190 A100 100 0 0 1 320 190 L320 340 Z" fill="#d8d1c4" stroke="#2a332e" stroke-width="2"/>
+  <path d="M350 340 L350 205 A75 75 0 0 1 500 205 L500 340 Z" fill="#efe9dc" stroke="#2a332e" stroke-width="2"/>
+  <polygon points="150,150 290,150 390,410 110,410" fill="#f6f2e7" opacity="0.45"/>
+  <line x1="52" y1="92" x2="548" y2="92" stroke="#b2945b" stroke-width="2"/>
+  <rect x="186" y="254" width="68" height="86" fill="#2a332e" opacity="0.16"/>
+  <line x1="0" y1="340" x2="600" y2="340" stroke="#977942" stroke-width="2"/>
+</svg>
