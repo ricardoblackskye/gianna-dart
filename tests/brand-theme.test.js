@@ -152,6 +152,7 @@ describe("Two-tier L'Écrin Studio header, editorial hero, discipline row and sh
 
   it('provides all 15 new local SVG mockups and core hero asset on disk', () => {
     const assets = [
+      'public/images/hero-atelier-living.jpg',
       'public/images/mock/hero-living-archive.svg',
       'public/images/mock/elevation-commission-042.svg',
       'public/images/mock/discipline-architecture.svg',

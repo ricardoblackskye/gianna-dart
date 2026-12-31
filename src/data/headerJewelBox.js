@@ -2,8 +2,8 @@ import { resolveWixImageUrl, stripHtml } from '../utils/helpers'
 
 export const DEFAULT_HEADER_JEWEL_BOX = {
   description: '“An écrin is a jewel box—a sanctuary for things that endure.”',
-  heroImage: '/images/mock/hero-living-archive.svg',
-  heroImageAlt: 'A terracotta urn and two candlesticks on a stone ledge beside a sunlit window',
+  heroImage: '/images/hero-atelier-living.jpg',
+  heroImageAlt: 'Sunlit living room interior with white armchairs, gallery wall, indoor greenery, round timber table, and cognac leather sofa',
   disciplines: [
     {
       number: '01',
