@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { HelmetProvider } from 'react-helmet-async'
+import { MemoryRouter } from 'react-router-dom'
 import ContactPage from './ContactPage'
 import * as contentHook from '../hooks/useWixContent'
 
@@ -13,11 +14,13 @@ const VALID_FORM = {
   message: 'Could you confirm UK delivery options for antique furniture?',
 }
 
-function renderContact(props = {}) {
+function renderContact(props = {}, initialEntries = ['/contact']) {
   return render(
-    <HelmetProvider>
-      <ContactPage {...props} />
-    </HelmetProvider>
+    <MemoryRouter initialEntries={initialEntries}>
+      <HelmetProvider>
+        <ContactPage {...props} />
+      </HelmetProvider>
+    </MemoryRouter>
   )
 }
 
@@ -179,5 +182,40 @@ describe('ContactPage', () => {
     const paragraph = intro.querySelector('p')
     expect(paragraph).not.toBeNull()
     expect(paragraph.textContent).toBe('Questions about <antiques> & orders')
+  })
+
+  it('pre-fills Subject from ?subject query param, defaults empty without it, and clears on reset', async () => {
+    const onSubmit = vi.fn().mockResolvedValue({ ok: true, submittedAt: '2026-12-22T20:00:00Z' })
+
+    const { unmount } = renderContact({}, ['/contact'])
+    expect(document.getElementById('contact-subject').value).toBe('')
+    unmount()
+
+    renderContact(
+      { onSubmit },
+      ['/contact?subject=Enquiry%3A%20The%20Manoir%20Restoration']
+    )
+
+    const subjectInput = document.getElementById('contact-subject')
+    expect(subjectInput.value).toBe('Enquiry: The Manoir Restoration')
+
+    fireEvent.change(screen.getByLabelText(/first name/i), { target: { value: VALID_FORM.firstName } })
+    fireEvent.change(screen.getByLabelText(/last name/i), { target: { value: VALID_FORM.lastName } })
+    fireEvent.change(screen.getByLabelText(/phone/i), { target: { value: VALID_FORM.phone } })
+    fireEvent.change(screen.getByLabelText(/email/i), { target: { value: VALID_FORM.email } })
+    fireEvent.change(screen.getByLabelText(/message/i), { target: { value: VALID_FORM.message } })
+
+    fireEvent.click(screen.getByRole('button', { name: /send message/i }))
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith({
+        ...VALID_FORM,
+        subject: 'Enquiry: The Manoir Restoration',
+      })
+      expect(screen.getByRole('status')).toBeDefined()
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: /send another message/i }))
+    expect(document.getElementById('contact-subject').value).toBe('')
   })
 })

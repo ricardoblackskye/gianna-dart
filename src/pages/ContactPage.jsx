@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import PropTypes from 'prop-types'
 import { useWixContent } from '../hooks/useWixContent'
@@ -21,6 +22,9 @@ const INITIAL_FORM = {
 }
 
 function ContactPage({ onSubmit = submitContactForm }) {
+  const [searchParams] = useSearchParams()
+  const initialSubject = (searchParams.get('subject') || '').trim()
+
   const { data: footerItems } = useWixContent(fetchFooterPages)
   const { data: aboutItems } = useWixContent(fetchAboutUs)
 
@@ -34,7 +38,10 @@ function ContactPage({ onSubmit = submitContactForm }) {
   const cmsImageUrl = resolveWixImageUrl(cmsItem?.image)
   const { html: cmsHtml, plainText: cmsPlainText } = extractRichContent(cmsItem?.content)
 
-  const [values, setValues] = useState(INITIAL_FORM)
+  const [values, setValues] = useState(() => ({
+    ...INITIAL_FORM,
+    subject: initialSubject,
+  }))
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(null)
