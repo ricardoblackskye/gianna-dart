@@ -43,6 +43,10 @@ function App() {
       </Helmet>
 
       <header className="app-header">
+        <div className="app-announcement-bar">
+          BESPOKE INTERIOR ARCHITECTURE · HISTORIC RESTORATIONS · LONDON &amp; COTSWOLDS
+        </div>
+
         <div className="app-header-bar">
           <button
             type="button"
@@ -61,19 +65,17 @@ function App() {
             data-open={navOpen}
             aria-label="Primary navigation"
           >
-            <SectionLink id="textile-archive">The Archive</SectionLink>
-            <Link to="/contact">Contact</Link>
+            <SectionLink id="selected-commissions">Projects</SectionLink>
+            <SectionLink id="our-discipline">Services</SectionLink>
+            <Link to="/about">The Practice</Link>
           </nav>
 
-          <Link to="/" className="app-header-brand" aria-label={SITE_NAME}>
-            <h1 className="brand-wordmark-heading">
-              <img
-                src="/images/brand-wordmark-gold.png"
-                alt={SITE_NAME}
-                className="brand-wordmark"
-              />
-              <span className="sr-only">{SITE_NAME}</span>
-            </h1>
+          <Link to="/" className="app-header-brand" aria-label="L'Écrin Studio">
+            <span className="brand-monogram" aria-hidden="true">L&apos;É</span>
+            <div className="brand-lockup-text">
+              <h1 className="brand-wordmark-heading">L&apos;Écrin Studio</h1>
+              <span className="brand-subtitle">Interior Design &amp; Architecture</span>
+            </div>
           </Link>
 
           <div className="app-header-right">
@@ -82,28 +84,72 @@ function App() {
               data-open={navOpen}
               aria-label="Site navigation"
             >
-              <Link to="/about">Our Story</Link>
-              <Link to="/articles">Articles</Link>
+              <Link to="/articles">Journal</Link>
+              <Link to="/contact">Enquire</Link>
+              <a
+                href="https://www.lecrinmaison.co.uk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-accent-link"
+              >
+                Visit Maison
+              </a>
             </nav>
           </div>
         </div>
       </header>
 
-      {isHome && (
-        <HomeLanding
-          headerContent={headerContent}
-          headerLoading={headerLoading}
-        />
+      {isHome ? (
+        <main className="home-main">
+          <HomeLanding
+            headerContent={headerContent}
+            headerLoading={headerLoading}
+          />
+          <Outlet />
+        </main>
+      ) : (
+        <div className="app">
+          <main className="app-main">
+            <section className="page-section">
+              <Outlet />
+            </section>
+          </main>
+        </div>
       )}
 
-      <div className="app">
-        <main className="app-main">
-          <section className="page-section">
-            <Outlet />
-          </section>
-        </main>
+      <footer className="app-footer">
+        <div className="footer-inner">
+          <div className="footer-studio-grid">
+            <div className="footer-studio-col footer-studio-brand">
+              <p className="footer-studio-heading">L&apos;ÉCRIN STUDIO</p>
+              <p className="footer-studio-blurb">
+                Bespoke interior architecture, spatial planning, and historic restorations. London &amp; Cotswolds.
+              </p>
+              <p className="footer-studio-division">
+                A DIVISION OF L&apos;ÉCRIN HOUSE · LONDON &amp; COTSWOLDS
+              </p>
+            </div>
 
-        <footer className="app-footer">
+            <div className="footer-studio-col">
+              <h2 className="footer-col-title">PRACTICE</h2>
+              <ul className="footer-studio-list">
+                <li><SectionLink id="selected-commissions">Selected Commissions</SectionLink></li>
+                <li><SectionLink id="our-discipline">Our Discipline</SectionLink></li>
+                <li><SectionLink id="materiality">The Atelier Palette</SectionLink></li>
+                <li><Link to="/articles">The Journal</Link></li>
+              </ul>
+            </div>
+
+            <div className="footer-studio-col">
+              <h2 className="footer-col-title">ENQUIRIES</h2>
+              <p className="footer-enquiries-email">studio@lecrinstudio.co.uk</p>
+              <p className="footer-enquiries-note">By private appointment only</p>
+              <Link to="/contact" className="footer-consultation-link">
+                Book a Consultation
+              </Link>
+            </div>
+          </div>
+
           <nav className="footer-nav" aria-label="Footer navigation">
             {FOOTER_LINKS.map((link, index) => (
               <span key={link.to} className="footer-nav-item">
@@ -114,9 +160,13 @@ function App() {
               </span>
             ))}
           </nav>
-          <p>&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
-        </footer>
-      </div>
+
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} L&apos;Écrin Studio. All rights reserved.</p>
+            <p className="footer-locations">London · Cotswolds · Normandy · Provence</p>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

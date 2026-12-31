@@ -65,13 +65,14 @@ test.describe('Breakpoint boundaries', () => {
 test.describe('Desktop shell (1280px)', () => {
   test.use({ viewport: { width: 1280, height: 720 } })
 
-  test('header restored to 3.5rem and inline nav visible', async ({ page }) => {
+  test('header lockup scales to desktop size and inline nav is visible', async ({ page }) => {
     await page.goto('/')
 
     const fs = await page.locator('.app-header h1').evaluate(
       (el) => parseFloat(getComputedStyle(el).fontSize)
     )
-    expect(fs, 'h1 should be ~3.5rem (56px) on desktop').toBeCloseTo(56, 0)
+    expect(fs, 'h1 should be >= 24px and <= 36px on desktop').toBeGreaterThanOrEqual(24)
+    expect(fs, 'h1 should be >= 24px and <= 36px on desktop').toBeLessThanOrEqual(36)
 
     await expect(page.locator('.nav-toggle'), 'no hamburger on desktop').toBeHidden()
     await expect(page.locator('#primary-nav'), 'inline nav shown on desktop').toBeVisible()
@@ -88,11 +89,11 @@ test.describe('Homepage responsive regressions', () => {
       await page.setViewportSize({ width, height: 800 })
       await expectNoHorizontalScroll(page)
 
-      const brandBox = await page.locator('.app-header-brand img.brand-wordmark').boundingBox()
-      expect(brandBox, `brand wordmark visible at ${width}px`).not.toBeNull()
+      const brandBox = await page.locator('.app-header-brand').boundingBox()
+      expect(brandBox, `brand lockup visible at ${width}px`).not.toBeNull()
 
       const overlaps = await page.evaluate(() => {
-        const brand = document.querySelector('.app-header-brand img.brand-wordmark')?.getBoundingClientRect()
+        const brand = document.querySelector('.app-header-brand')?.getBoundingClientRect()
         if (!brand) return ['missing-brand']
         const items = [...document.querySelectorAll('.app-nav a')]
         if (items.length === 0) return ['missing-nav-items']
@@ -118,10 +119,10 @@ test.describe('Homepage responsive regressions', () => {
       await expectNoHorizontalScroll(page)
 
       const toggleBox = await page.locator('.nav-toggle').boundingBox()
-      const brandBox = await page.locator('.app-header-brand img.brand-wordmark').boundingBox()
+      const brandBox = await page.locator('.app-header-brand').boundingBox()
 
       expect(toggleBox, `nav toggle visible at ${width}px`).not.toBeNull()
-      expect(brandBox, `brand wordmark visible at ${width}px`).not.toBeNull()
+      expect(brandBox, `brand lockup visible at ${width}px`).not.toBeNull()
     }
   })
 

@@ -24,13 +24,13 @@ test.describe('About page', () => {
   })
 
   test('renders the site header with nav links', async ({ page }) => {
-    await expect(page.locator('header h1')).toContainText("L'Écrin Maison")
+    await expect(page.locator('header h1')).toContainText("L'Écrin Studio")
     // The nav is collapsed behind a hamburger on mobile (<=640px); reveal it
     // first so this assertion holds at every breakpoint (#108 responsive nav).
     await revealPrimaryNav(page)
     await expect(page.locator('.app-header-bar')).toBeVisible()
-    await expect(page.locator('.app-nav-right a[href="/about"]')).toBeVisible()
-    await expect(page.locator('.app-nav-right a[href="/about"]')).toContainText('Our Story')
+    await expect(page.locator('.app-nav-left a[href="/about"]')).toBeVisible()
+    await expect(page.locator('.app-nav-left a[href="/about"]')).toContainText('The Practice')
   })
 
   test('renders the page heading', async ({ page }) => {
@@ -54,11 +54,11 @@ test.describe('About page', () => {
     await expect(page.locator('.app-nav a[href="/about"]')).toBeVisible()
   })
 
-  test('navigates back to the archive section on the homepage via nav link', async ({ page }) => {
+  test('navigates back to the discipline section on the homepage via nav link', async ({ page }) => {
     await revealPrimaryNav(page)
-    await page.locator('.app-nav a[href="/#textile-archive"]').click()
-    await expect(page).toHaveURL('/#textile-archive')
-    await expect(page.locator('#textile-archive')).toBeVisible()
+    await page.locator('.app-nav a[href="/#our-discipline"]').click()
+    await expect(page).toHaveURL('/#our-discipline')
+    await expect(page.locator('#our-discipline')).toBeVisible()
     await expect(page.locator('.home-hero')).toBeVisible()
   })
 
@@ -121,7 +121,7 @@ test.describe('About page — accessibility', () => {
   test('has a single h1 (site header)', async ({ page }) => {
     const h1s = page.locator('h1')
     await expect(h1s).toHaveCount(1)
-    await expect(h1s).toContainText("L'Écrin Maison")
+    await expect(h1s).toContainText("L'Écrin Studio")
   })
 
   test('error alert has role="alert" when shown', async ({ page }) => {

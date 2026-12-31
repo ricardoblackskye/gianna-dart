@@ -18,6 +18,8 @@
   /* Editorial surfaces (#420 — the blue header mock, issue #420) */
   --color-header-bar: #122438;
   --color-quote-band: #f6f2e7;
+  --color-surface-linen: #f6f2e7;
+  --color-gold-ink: #7a5c1d;
 
   /* Semantic Canvas Tokens (adapt between Light Linen and Dark Charcoal) */
   --color-bg: var(--color-linen);

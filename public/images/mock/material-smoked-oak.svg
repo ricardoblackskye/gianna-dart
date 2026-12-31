@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-label="Reclaimed smoked oak timber grain study">
+  <rect width="400" height="520" fill="#2a332e"/>
+  <rect x="20" y="20" width="114" height="480" fill="#1c1e1f" opacity="0.45"/>
+  <rect x="142" y="20" width="116" height="480" fill="#4a4f4c" opacity="0.55"/>
+  <rect x="266" y="20" width="114" height="480" fill="#1c1e1f" opacity="0.35"/>
+  <g fill="none" stroke="#977942" stroke-width="1.2" opacity="0.45">
+    <path d="M56 20 C68 150 44 330 62 500"/>
+    <path d="M88 20 C76 190 98 350 84 500"/>
+    <path d="M188 20 C206 160 176 340 198 500"/>
+    <path d="M220 20 C210 180 234 360 218 500"/>
+    <path d="M312 20 C328 170 298 330 318 500"/>
+    <path d="M346 20 C336 200 356 370 342 500"/>
+  </g>
+  <rect x="20" y="20" width="360" height="480" fill="none" stroke="#7a5c1d" stroke-width="1.5"/>
+</svg>

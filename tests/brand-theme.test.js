@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { normalizeHeaderJewelBox } from '../src/data/headerJewelBox'
 
 const read = (relPath) => readFileSync(path.resolve(process.cwd(), relPath), 'utf8')
 
@@ -107,7 +108,7 @@ describe('Warm Stone tile surface & dark-ink tokens', () => {
   })
 })
 
-describe('Blue header bar, hero and archive band', () => {
+describe("Two-tier L'Écrin Studio header, editorial hero, discipline row and showcase sections", () => {
   const indexCss = read('src/index.css')
   const appCss = read('src/App.css')
   const appJsx = read('src/App.jsx')
@@ -115,73 +116,86 @@ describe('Blue header bar, hero and archive band', () => {
   const landingJsx = read('src/components/HomeLanding.jsx')
   const headerDefaults = read('src/data/headerJewelBox.js')
 
-  it('defines navy #122438 and quote-band cream on :root', () => {
+  it('defines navy #122438, gold-ink #7a5c1d and surface-linen #f6f2e7 on :root', () => {
     expect(indexCss).toMatch(/--color-header-bar:\s*#122438/i)
+    expect(indexCss).toMatch(/--color-gold-ink:\s*#7a5c1d/i)
+    expect(indexCss).toMatch(/--color-surface-linen:\s*#f6f2e7/i)
     expect(indexCss).toMatch(/--color-quote-band:\s*#f6f2e7/i)
   })
 
-  it('paints the bar and hero navy and the archive band cream', () => {
+  it('paints the announcement bar navy, header linen, hero navy, and discipline band linen', () => {
+    const announcement = appCss.match(/\.app-announcement-bar\s*\{[^}]*\}/)?.[0] ?? ''
+    expect(announcement).toMatch(/background-color:\s*var\(--color-header-bar\)/)
+
     const header = appCss.match(/\.app-header\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(header).toMatch(/background-color:\s*var\(--color-header-bar\)/)
+    expect(header).toMatch(/background-color:\s*var\(--color-surface-linen\)/)
 
     const hero = landingCss.match(/\.home-hero\s*\{[^}]*\}/)?.[0] ?? ''
     expect(hero).toMatch(/background-color:\s*var\(--color-header-bar\)/)
 
-    const band = landingCss.match(/\.archive-band\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(band).toMatch(/background-color:\s*var\(--color-quote-band\)/)
+    const discipline = landingCss.match(/\.discipline-section\s*\{[^}]*\}/)?.[0] ?? ''
+    expect(discipline).toMatch(/background-color:\s*var\(--color-surface-linen\)/)
   })
 
-  it('puts the gold wordmark in the bar and wires brochure navigation links', () => {
-    expect(appJsx).toContain('/images/brand-wordmark-gold.png')
+  it("wires the L'Écrin Studio lockup and brochure navigation links without cart or /architecture", () => {
+    expect(appJsx).toContain('app-announcement-bar')
     expect(appJsx).toContain('app-header-bar')
-    expect(appJsx).toContain('Our Story')
-    expect(appJsx).toContain('Articles')
+    expect(appJsx).toContain('L&apos;Écrin Studio')
+    expect(appJsx).toContain('The Practice')
+    expect(appJsx).toContain('<Link to="/articles">Journal</Link>')
+    expect(appJsx).toContain('<Link to="/contact">Enquire</Link>')
+    expect(appJsx).toContain('Visit Maison')
     expect(appJsx).not.toContain('Basket (')
-    expect(appJsx).not.toContain('>About<')
-    expect(appJsx).not.toContain('>Architecture<')
+    expect(appJsx).not.toContain('cart-btn')
+    expect(appJsx).not.toContain('to="/architecture"')
   })
 
-  it('provides the gold wordmark variant and every mock image on disk', () => {
+  it('provides all 15 new local SVG mockups and core hero asset on disk', () => {
     const assets = [
-      'public/images/brand-wordmark.png',
-      'public/images/brand-wordmark-gold.png',
+      'public/images/hero-atelier-living.jpg',
       'public/images/mock/hero-living-archive.svg',
-      'public/images/mock/tile-textile-archive.svg',
-      'public/images/mock/tile-earthenware.svg'
+      'public/images/mock/elevation-commission-042.svg',
+      'public/images/mock/discipline-architecture.svg',
+      'public/images/mock/discipline-restoration.svg',
+      'public/images/mock/discipline-curation.svg',
+      'public/images/mock/commission-manoir.svg',
+      'public/images/mock/commission-belgravia.svg',
+      'public/images/mock/commission-cotswolds.svg',
+      'public/images/mock/commission-bastide.svg',
+      'public/images/mock/material-limewash.svg',
+      'public/images/mock/material-limestone.svg',
+      'public/images/mock/material-smoked-oak.svg',
+      'public/images/mock/material-aged-brass.svg',
+      'public/images/mock/journal-limewash-room.svg',
+      'public/images/mock/journal-georgian-townhouse.svg',
+      'public/images/mock/journal-sourcing-provenance.svg'
     ]
     for (const asset of assets) {
       expect(existsSync(path.resolve(process.cwd(), asset))).toBe(true)
     }
   })
 
-  it('carries the hero copy, CTA to /articles, and the two archive tiles', () => {
+  it('renders hero scrim, dual CTAs, floating provenance card, 3-card discipline row and Sections 3–6', () => {
     const landingAndDefaults = landingJsx + '\n' + headerDefaults
-    expect(landingAndDefaults).toContain('01 / The Living Archive')
-    expect(landingAndDefaults).toContain('Curated Antiques, French Stoneware')
-    expect(landingAndDefaults).toContain('Rare Objects of Sanctuary')
-    expect(landingAndDefaults).toContain('to="/articles"')
-    expect(landingAndDefaults).toContain('An écrin is a jewel box')
-    expect(landingAndDefaults).toContain('id="textile-archive"')
-    expect(landingAndDefaults).toContain('The Textile Archive')
-    expect(landingAndDefaults).toMatch(/Earthenware &(amp;)? Clay/)
-    expect(landingAndDefaults).toContain('18th Century French Linen')
+    expect(landingCss).toMatch(/\.home-hero-scrim\s*\{/)
+    expect(landingJsx).toContain('className="home-hero-scrim"')
+    expect(landingJsx).toContain('id="selected-commissions" className="home-hero-cta"')
+    expect(landingJsx).toContain('className="home-hero-cta-secondary" to="/contact"')
+    expect(landingJsx).toContain('className="provenance-card"')
+    expect(landingJsx).toContain('id="our-discipline"')
+    expect(landingAndDefaults).toContain('Our Discipline')
+    expect(landingJsx).toContain('id="selected-commissions"')
+    expect(landingJsx).toContain('id="materiality"')
+    expect(landingJsx).toContain('id="journal-preview"')
+    expect(landingJsx).toContain('className="commissions-cta-section"')
   })
 
-  it('matches the footer tile to the header navy with light ink and gold hover', () => {
+  it('matches the studio footer to the header navy with light ink and gold hover', () => {
     const footerHover = appCss.match(/\.footer-nav a:hover,\s*\.footer-nav a:focus-visible\s*\{[^}]*\}/)?.[0] ?? ''
     expect(footerHover).toMatch(/color:\s*var\(--color-gold-light\)/)
 
     const footerSep = appCss.match(/\.footer-nav-sep\s*\{[^}]*\}/)?.[0] ?? ''
     expect(footerSep).toMatch(/color:\s*var\(--color-gold-light\)/)
-  })
-
-  it('draws the thin gold outline frame around the hero and the archive band', () => {
-    const frame = landingCss.match(/\.home-frame-outline\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(frame).toMatch(/border:\s*1px solid rgb\(203 177 126/)
-    expect(frame).toMatch(/border-radius:\s*10px/)
-    expect(landingJsx).toContain('className="home-frame-outline"')
-    expect(landingJsx).toContain('className="home-frame"')
-    expect(landingJsx).toMatch(/home-frame-outline[^>]*aria-hidden="true"/)
   })
 })
 
@@ -207,37 +221,83 @@ describe('Homepage responsive layout', () => {
     expect(appCss).toMatch(/flex:\s*0 0 100%/)
   })
 
-  it('centers stacked hero copy, tagline and archive quote at <= 900px', () => {
+  it('centers stacked hero copy and tagline at <= 900px', () => {
     const media900Index = landingCss.indexOf('@media (width <= 900px)')
     expect(media900Index).toBeGreaterThan(-1)
     const responsiveTail = landingCss.slice(media900Index)
-    expect(responsiveTail).toMatch(/\.home-hero-copy\s*\{\s*text-align:\s*center;/)
+    expect(responsiveTail).toMatch(/\.home-hero-copy\s*\{[^}]*text-align:\s*center;/)
     expect(responsiveTail).toMatch(/\.home-hero-tagline\s*\{\s*margin-inline:\s*auto;/)
-    expect(responsiveTail).toMatch(/\.archive-quote\s*\{\s*text-align:\s*center;/)
   })
 })
 
 describe('Wix HeaderTile top-tile wiring', () => {
   const landingCss = read('src/components/HomeLanding.css')
+  const landingJsx = read('src/components/HomeLanding.jsx')
   const contentService = read('src/services/wixContentService.js')
   const headerDefaults = read('src/data/headerJewelBox.js')
 
-  it('queries HeaderTile and maps topTileMainImage, image1, image2 and description fields', () => {
+  it('queries HeaderTile and maps topTileMainImage, topTileImage1AltText, image1–3 fields using stripHtml without dangerouslySetInnerHTML', () => {
     expect(contentService).toContain("fetchCollection('HeaderTile')")
     expect(headerDefaults).toContain('row.topTileMainImage')
     expect(headerDefaults).toContain('row.topTileImage1AltText')
-    expect(headerDefaults).toContain('row.image1')
-    expect(headerDefaults).toContain('row.image1AltTag')
-    expect(headerDefaults).toContain('row.image1Text')
-    expect(headerDefaults).toContain('row.image2')
-    expect(headerDefaults).toContain('row.image2AltTag')
-    expect(headerDefaults).toContain('row.image2Text')
-    expect(headerDefaults).toContain('row.description')
+    expect(headerDefaults).toMatch(/row\[`image\$\{slot\}`\]/)
+    expect(headerDefaults).toMatch(/row\[`image\$\{slot\}AltTag`\]/)
+    expect(headerDefaults).toMatch(/row\[`image\$\{slot\}Text`\]/)
+    expect(headerDefaults).toMatch(/row\[`image\$\{slot\}Para`\]/)
+    expect(headerDefaults).toMatch(/row\[`image\$\{slot\}ClientProject`\]/)
+    expect(headerDefaults).toContain('stripHtml')
+    expect(headerDefaults).not.toContain('dangerouslySetInnerHTML')
+    expect(landingJsx).not.toContain('dangerouslySetInnerHTML')
+
+    const normalized = normalizeHeaderJewelBox([{
+      topTileMainImage: 'https://example.com/hero.jpg',
+      topTileImage1AltText: 'Hero alt',
+      image1: 'https://example.com/d1.jpg',
+      image1AltTag: 'Alt 1',
+      image1Text: 'Title 1',
+      image1Para: '<p>Para <strong>1</strong></p>',
+      image1ClientProject: 'Client 1',
+      image2: 'https://example.com/d2.jpg',
+      image2AltTag: 'Alt 2',
+      image2Text: 'Title 2',
+      image2Para: '<p>Para 2</p>',
+      image2ClientProject: 'Client 2',
+      image3: 'https://example.com/d3.jpg',
+      image3AltTag: 'Alt 3',
+      image3Text: 'Title 3',
+      image3Para: '<p>Para 3</p>',
+      image3ClientProject: 'Client 3'
+    }])
+
+    expect(normalized.heroImage).toBe('https://example.com/hero.jpg')
+    expect(normalized.heroImageAlt).toBe('Hero alt')
+    expect(normalized.disciplines).toHaveLength(3)
+    expect(normalized.disciplines[0]).toMatchObject({
+      image: 'https://example.com/d1.jpg',
+      imageAlt: 'Alt 1',
+      title: 'Title 1',
+      description: 'Para 1',
+      clientProject: 'Client 1'
+    })
+    expect(normalized.disciplines[1]).toMatchObject({
+      image: 'https://example.com/d2.jpg',
+      imageAlt: 'Alt 2',
+      title: 'Title 2',
+      description: 'Para 2',
+      clientProject: 'Client 2'
+    })
+    expect(normalized.disciplines[2]).toMatchObject({
+      image: 'https://example.com/d3.jpg',
+      imageAlt: 'Alt 3',
+      title: 'Title 3',
+      description: 'Para 3',
+      clientProject: 'Client 3'
+    })
   })
 
-  it('frames .archive-tile-media img at 1 / 1 aspect-ratio', () => {
-    const mediaImgBlock = landingCss.match(/\.archive-tile-media img\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(mediaImgBlock).toMatch(/aspect-ratio:\s*1\s*\/\s*1/)
+  it('frames .discipline-card-media img at 4 / 3 aspect-ratio', () => {
+    const mediaImgBlock = landingCss.match(/\.discipline-card-media img\s*\{[^}]*\}/)?.[0] ?? ''
+    expect(mediaImgBlock).toMatch(/aspect-ratio:\s*4\s*\/\s*3/)
   })
 })
 
@@ -261,8 +321,8 @@ describe('Articles page Warm Stone styling & navigation', () => {
   const contentService = read('src/services/wixContentService.js')
   const articlesCss = read('src/pages/ArticlesPage.css')
 
-  it('routes Articles header link to /articles and queries Blog/Posts via Gianna D\'Art Wix client', () => {
-    expect(appJsx).toContain('<Link to="/articles">Articles</Link>')
+  it('routes Journal header link to /articles and queries Blog/Posts via Gianna D\'Art Wix client', () => {
+    expect(appJsx).toContain('<Link to="/articles">Journal</Link>')
     expect(appJsx).not.toContain('to="/architecture"')
     expect(contentService).toContain("query('Blog/Posts')")
     expect(contentService).toContain('VITE_WIX_GIANNADART_CLIENT_ID')

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Historic restoration study with carved limestone mantel and panelling">
+  <rect width="600" height="450" fill="#d8d1c4"/>
+  <rect x="0" y="346" width="600" height="104" fill="#bfb6a6"/>
+  <!-- Georgian wainscot panelling -->
+  <rect x="44" y="64" width="144" height="240" fill="#efe9dc" stroke="#977942" stroke-width="1.5"/>
+  <rect x="64" y="84" width="104" height="200" fill="none" stroke="#bfb6a6" stroke-width="1.5"/>
+  <rect x="412" y="64" width="144" height="240" fill="#efe9dc" stroke="#977942" stroke-width="1.5"/>
+  <rect x="432" y="84" width="104" height="200" fill="none" stroke="#bfb6a6" stroke-width="1.5"/>
+  <!-- Limestone fireplace surround -->
+  <rect x="208" y="156" width="184" height="190" fill="#f6f2e7" stroke="#4a4f4c" stroke-width="2"/>
+  <rect x="196" y="142" width="208" height="16" fill="#efe9dc" stroke="#4a4f4c" stroke-width="2"/>
+  <path d="M248 346 L248 228 A52 38 0 0 1 352 228 L352 346 Z" fill="#122438"/>
+  <!-- Overmantel mirror frame -->
+  <rect x="234" y="40" width="132" height="90" fill="#efe9dc" stroke="#b2945b" stroke-width="2.5"/>
+  <rect x="246" y="52" width="108" height="66" fill="#d8d1c4"/>
+</svg>

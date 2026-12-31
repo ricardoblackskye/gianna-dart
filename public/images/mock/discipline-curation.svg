@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Art and object curation study with ceramic vessel and linen">
+  <rect width="600" height="450" fill="#efe9dc"/>
+  <rect x="0" y="316" width="600" height="134" fill="#d8d1c4"/>
+  <!-- Framed botanical study on wall -->
+  <rect x="348" y="54" width="168" height="214" fill="#f6f2e7" stroke="#977942" stroke-width="3"/>
+  <rect x="372" y="78" width="120" height="166" fill="#efe9dc" stroke="#bfb6a6" stroke-width="1"/>
+  <path d="M432 224 C432 178 428 136 432 104" fill="none" stroke="#2a332e" stroke-width="2.5"/>
+  <ellipse cx="414" cy="156" rx="18" ry="8" transform="rotate(-25 414 156)" fill="#4a4f4c" opacity="0.65"/>
+  <ellipse cx="452" cy="136" rx="18" ry="8" transform="rotate(24 452 136)" fill="#4a4f4c" opacity="0.65"/>
+  <!-- Plinth table & vessels -->
+  <rect x="84" y="302" width="244" height="18" fill="#4a4f4c"/>
+  <rect x="112" y="320" width="22" height="130" fill="#2a332e"/>
+  <rect x="276" y="320" width="22" height="130" fill="#2a332e"/>
+  <path d="M168 150 C142 198 152 276 206 302 C260 276 270 198 244 150 Z" fill="#b2945b"/>
+  <rect x="186" y="132" width="40" height="24" fill="#977942"/>
+  <ellipse cx="206" cy="132" rx="24" ry="7" fill="#cbb17e"/>
+  <rect x="266" y="216" width="12" height="86" fill="#7a5c1d"/>
+  <rect x="266" y="176" width="12" height="40" fill="#f6f2e7"/>
+</svg>

@@ -1,11 +1,22 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import App from './App'
 import HomePage from './pages/HomePage'
 import * as wixHeaderHook from './hooks/useWixHeaderContent'
 import { DEFAULT_HEADER_JEWEL_BOX } from './data/headerJewelBox'
+
+vi.mock('./components/HomeLanding', () => ({
+  default: ({ headerContent, headerLoading }) => (
+    <div
+      className="home-frame"
+      data-testid="home-landing"
+      data-quote={headerContent?.description ?? ''}
+      data-loading={String(Boolean(headerLoading))}
+    />
+  ),
+}))
 
 vi.mock('./hooks/useWixHeaderContent', () => ({
   useWixHeaderContent: vi.fn(() => ({
@@ -32,7 +43,7 @@ function renderApp(initialEntries = ['/']) {
   )
 }
 
-describe('App brochure shell', () => {
+describe('App studio brochure shell', () => {
   beforeEach(() => {
     vi.mocked(wixHeaderHook.useWixHeaderContent).mockImplementation(() => ({
       headerContent: DEFAULT_HEADER_JEWEL_BOX,
@@ -41,42 +52,73 @@ describe('App brochure shell', () => {
     }))
   })
 
-  it('renders header navigation with gold wordmark, Our Story, Articles, Contact, and no e-commerce controls', () => {
+  it('renders the two-tier L\'Écrin Studio header with utility strip, monogram lockup, nav links, and no e-commerce controls', () => {
     renderApp()
 
-    const left = document.querySelector('.app-nav-left')
-    expect(left.querySelector('a[href="/#textile-archive"]').textContent).toBe('The Archive')
-    expect(left.querySelector('a[href="/contact"]').textContent).toBe('Contact')
+    const announcementBar = document.querySelector('.app-announcement-bar')
+    expect(announcementBar).not.toBeNull()
+    expect(announcementBar.textContent).toBe(
+      'BESPOKE INTERIOR ARCHITECTURE · HISTORIC RESTORATIONS · LONDON & COTSWOLDS'
+    )
 
-    expect(document.querySelector('.app-header-brand img[src="/images/brand-wordmark-gold.png"]')).not.toBeNull()
+    const leftNav = screen.getByRole('navigation', { name: 'Primary navigation' })
+    expect(leftNav.classList.contains('app-nav-left')).toBe(true)
+    expect(within(leftNav).getByRole('link', { name: 'Projects' }).getAttribute('href')).toBe('/#selected-commissions')
+    expect(within(leftNav).getByRole('link', { name: 'Services' }).getAttribute('href')).toBe('/#our-discipline')
+    expect(within(leftNav).getByRole('link', { name: 'The Practice' }).getAttribute('href')).toBe('/about')
 
-    const right = document.querySelector('.app-nav-right')
-    expect(right.querySelector('a[href="/about"]').textContent).toBe('Our Story')
-    expect(right.querySelector('a[href="/articles"]').textContent).toBe('Articles')
+    const brandLink = document.querySelector('.app-header-brand')
+    expect(brandLink).not.toBeNull()
+    expect(brandLink.getAttribute('href')).toBe('/')
+    expect(brandLink.querySelector('.brand-monogram')?.textContent).toBe("L'É")
+
+    const headings = screen.getAllByRole('heading', { level: 1 })
+    expect(headings).toHaveLength(1)
+    expect(headings[0].textContent).toBe("L'Écrin Studio")
+    expect(brandLink.querySelector('.brand-subtitle')?.textContent).toBe('Interior Design & Architecture')
+
+    const rightNav = screen.getByRole('navigation', { name: 'Site navigation' })
+    expect(rightNav.classList.contains('app-nav-right')).toBe(true)
+    expect(within(rightNav).getByRole('link', { name: 'Journal' }).getAttribute('href')).toBe('/articles')
+    expect(within(rightNav).getByRole('link', { name: 'Enquire' }).getAttribute('href')).toBe('/contact')
+
+    const maisonLink = within(rightNav).getByRole('link', { name: 'Visit Maison' })
+    expect(maisonLink.getAttribute('href')).toBe('https://www.lecrinmaison.co.uk/')
+    expect(maisonLink.getAttribute('target')).toBe('_blank')
+    expect(maisonLink.getAttribute('rel')).toBe('noopener noreferrer')
+
     expect(document.querySelector('header a[href="/architecture"]')).toBeNull()
     expect(document.querySelector('.cart-btn')).toBeNull()
     expect(document.getElementById('cart-drawer')).toBeNull()
   })
 
-  it('toggles mobile navigation open state via hamburger button', () => {
+  it('toggles mobile navigation open state on both nav menus via hamburger button', () => {
     renderApp()
 
     const toggle = screen.getByRole('button', { name: 'Toggle navigation menu' })
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(toggle.getAttribute('aria-controls')).toBe('primary-nav')
+    expect(document.querySelector('.app-nav-left').getAttribute('data-open')).toBe('false')
+    expect(document.querySelector('.app-nav-right').getAttribute('data-open')).toBe('false')
+
     fireEvent.click(toggle)
+
     expect(toggle.getAttribute('aria-expanded')).toBe('true')
     expect(document.querySelector('.app-nav-left').getAttribute('data-open')).toBe('true')
+    expect(document.querySelector('.app-nav-right').getAttribute('data-open')).toBe('true')
   })
 
-  it('renders HomeLanding on / and hides it on inner routes', () => {
+  it('renders HomeLanding inside <main> on / and hides it on inner routes', () => {
     const { unmount } = renderApp(['/'])
-    expect(screen.getByRole('heading', { level: 2, name: /L'Écrin Maison/i })).toBeDefined()
-    expect(screen.getByRole('link', { name: /Read our articles/i }).getAttribute('href')).toBe('/articles')
+    const main = screen.getByRole('main')
+    const homeLanding = within(main).getByTestId('home-landing')
+    expect(homeLanding).toBeDefined()
+    expect(homeLanding.getAttribute('data-quote')).toBe(DEFAULT_HEADER_JEWEL_BOX.description)
     unmount()
 
     renderApp(['/articles'])
-    expect(document.querySelector('.home-frame')).toBeNull()
-    expect(screen.getByText('Articles Route')).toBeDefined()
+    expect(screen.queryByTestId('home-landing')).toBeNull()
+    expect(within(screen.getByRole('main')).getByText('Articles Route')).toBeDefined()
   })
 
   it('wires Wix HeaderJewelBox content from useWixHeaderContent into HomeLanding on /', () => {
@@ -84,31 +126,45 @@ describe('App brochure shell', () => {
       headerContent: {
         ...DEFAULT_HEADER_JEWEL_BOX,
         description: '“Wix CMS Sanctuary Quote”',
-        tile1Text: '01 - The Textile Archive',
-        tile1Caption: null,
-        tile2Text: '02 - Earthenware & Clay',
         isFromWix: true,
       },
-      headerLoading: false,
+      headerLoading: true,
       headerError: null,
     })
 
     renderApp()
 
-    expect(screen.getByText('“Wix CMS Sanctuary Quote”')).toBeDefined()
-    expect(screen.getByText('01 - The Textile Archive')).toBeDefined()
-    expect(screen.getByText('02 - Earthenware & Clay')).toBeDefined()
-    expect(document.querySelector('.archive-tile-caption')).toBeNull()
+    const homeLanding = screen.getByTestId('home-landing')
+    expect(homeLanding.getAttribute('data-quote')).toBe('“Wix CMS Sanctuary Quote”')
+    expect(homeLanding.getAttribute('data-loading')).toBe('true')
   })
 
-  it('renders footer links and copyright notice', () => {
+  it('renders the 3-column studio footer, preserved Footer navigation links, and bottom bar', () => {
     renderApp()
 
     const footer = document.querySelector('.app-footer')
     expect(footer).not.toBeNull()
-    expect(footer.querySelector('a[href="/terms-and-conditions"]')).not.toBeNull()
-    expect(footer.querySelector('a[href="/privacy"]')).not.toBeNull()
-    expect(footer.querySelector('a[href="/returns-policy"]')).not.toBeNull()
-    expect(footer.querySelector('a[href="/contact"]')).not.toBeNull()
+
+    const grid = footer.querySelector('.footer-studio-grid')
+    expect(grid).not.toBeNull()
+    expect(grid.textContent).toContain("L'ÉCRIN STUDIO")
+    expect(grid.textContent).toContain("A DIVISION OF L'ÉCRIN HOUSE · LONDON & COTSWOLDS")
+
+    expect(within(grid).getByRole('link', { name: 'Selected Commissions' }).getAttribute('href')).toBe('/#selected-commissions')
+    expect(within(grid).getByRole('link', { name: 'Our Discipline' }).getAttribute('href')).toBe('/#our-discipline')
+    expect(within(grid).getByRole('link', { name: 'The Atelier Palette' }).getAttribute('href')).toBe('/#materiality')
+    expect(within(grid).getByRole('link', { name: 'The Journal' }).getAttribute('href')).toBe('/articles')
+    expect(within(grid).getByRole('link', { name: 'Book a Consultation' }).getAttribute('href')).toBe('/contact')
+
+    const footerNav = screen.getByRole('navigation', { name: 'Footer navigation' })
+    expect(footerNav.querySelector('a[href="/terms-and-conditions"]')).not.toBeNull()
+    expect(footerNav.querySelector('a[href="/privacy"]')).not.toBeNull()
+    expect(footerNav.querySelector('a[href="/returns-policy"]')).not.toBeNull()
+    expect(footerNav.querySelector('a[href="/contact"]')).not.toBeNull()
+
+    const bottom = footer.querySelector('.footer-bottom')
+    expect(bottom).not.toBeNull()
+    expect(bottom.textContent).toContain("L'Écrin Studio. All rights reserved.")
+    expect(bottom.textContent).toContain('London · Cotswolds · Normandy · Provence')
   })
 })

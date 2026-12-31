@@ -4,23 +4,43 @@
   padding: 2rem;
 }
 
+.home-main {
+  width: 100%;
+  min-width: 0;
+}
+
 /* Breakpoint reference (px = CSS px, DR = device-resolution independent):
    phone 479↓ | tablet 480–768 | small-desktop 769–1024 | desktop 1025↑
    NOTE: CSS custom properties are not valid inside @media conditions, so the
-   px values are duplicated here and in ProductList.css on purpose — these four
-   numbers are the single source of truth for the page shell. The hamburger
-   breakpoint is 640px (below) so tablets at 768px keep the inline nav per #108. */
+   px values are duplicated here on purpose — these four numbers are the
+   single source of truth for the page shell. The hamburger breakpoint is
+   640px (below) so tablets at 768px keep the inline nav per #108. */
 @media (width <= 768px) {
   .app {
     padding: 1rem;
   }
 }
 
-/* ================= #420 — Blue header bar (design: issue #420 mock) ================= */
+/* ================= Two-Tier L'Écrin Studio Header ================= */
 
 .app-header {
+  background-color: var(--color-surface-linen);
+  color: var(--color-header-bar);
+  border-bottom: 1px solid rgb(178 148 91 / 45%);
+}
+
+.app-announcement-bar {
   background-color: var(--color-header-bar);
-  color: var(--color-linen);
+  color: var(--color-gold-light);
+  font-family: var(--font-secondary);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+  padding: 0.5rem 1rem;
+  overflow-wrap: break-word;
 }
 
 .app-header-bar {
@@ -28,10 +48,10 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: 'left brand right';
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0.6rem 2rem;
+  padding: 0.9rem 2rem;
 }
 
 .app-nav {
@@ -55,38 +75,65 @@
 
 .app-header-brand {
   grid-area: brand;
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 0.75rem;
   text-decoration: none;
-  color: inherit;
+  color: var(--color-header-bar);
 }
 
 .app-header-brand:focus-visible {
-  outline: 2px solid var(--color-gold-light);
+  outline: 2px solid var(--color-gold-ink);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
-.app-header h1 {
-  font-size: clamp(1.75rem, 7vw, 3.5rem);
-  margin: 0;
+.brand-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1;
+  color: var(--color-header-bar);
+}
+
+.brand-lockup-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .brand-wordmark-heading {
   margin: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.08;
+  color: var(--color-header-bar);
+  white-space: nowrap;
 }
 
-.brand-wordmark {
-  display: block;
-  width: clamp(150px, 24vw, 300px);
-  height: auto;
+.brand-subtitle {
+  margin-top: 0.18rem;
+  font-family: var(--font-secondary);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--color-gold-ink);
 }
 
 .sr-only {
@@ -111,9 +158,8 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  color: var(--color-linen);
-  opacity: 0.92;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  color: var(--color-header-bar);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .breadcrumb a {
@@ -123,25 +169,49 @@
   overflow-wrap: anywhere;
 }
 
-.footer-nav a {
-  font-family: var(--font-secondary);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-
-  /* #420: the footer shares the header bar's navy, so its links take the bar's light ink */
+.footer-studio-col a {
+  font-family: var(--font-primary);
+  font-size: 0.98rem;
   color: var(--color-linen);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
+.footer-nav a {
+  font-family: var(--font-secondary);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--color-linen);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.app-nav a.nav-accent-link {
+  color: var(--color-gold-ink);
+  border-bottom: 1px solid rgb(122 92 29 / 45%);
+  padding-bottom: 0.12rem;
+}
+
+.footer-studio-col a.footer-consultation-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  border-bottom: 1px solid rgb(203 177 126 / 65%);
+  padding-bottom: 0.2rem;
+}
+
 .app-nav a:hover,
 .app-nav a:focus-visible {
-  color: var(--color-gold-light);
-  opacity: 1;
+  color: var(--color-gold-ink);
 }
 
 .app-nav a:focus-visible {
-  outline: 2px solid var(--color-gold-light);
+  outline: 2px solid var(--color-gold-ink);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -157,6 +227,18 @@
   border-radius: 2px;
 }
 
+.footer-studio-col a:hover,
+.footer-studio-col a:focus-visible {
+  color: var(--color-gold-light);
+  text-decoration: underline;
+}
+
+.footer-studio-col a:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .footer-nav a:hover,
 .footer-nav a:focus-visible {
   color: var(--color-gold-light);
@@ -169,98 +251,74 @@
   border-radius: 2px;
 }
 
+.app-nav a.nav-accent-link:hover,
+.app-nav a.nav-accent-link:focus-visible {
+  color: var(--color-header-bar);
+  border-bottom-color: var(--color-header-bar);
+}
+
+.footer-studio-col a.footer-consultation-link:hover,
+.footer-studio-col a.footer-consultation-link:focus-visible {
+  color: var(--color-linen);
+  border-bottom-color: var(--color-linen);
+  text-decoration: none;
+}
+
 .nav-toggle {
   display: none;
   grid-area: toggle;
   margin: 0;
   background: transparent;
-  border: 1px solid rgb(239 233 220 / 55%);
-  color: var(--color-linen);
+  border: 1px solid rgb(18 36 56 / 45%);
+  color: var(--color-header-bar);
   font-size: 1.2rem;
   line-height: 1;
-  padding: 0.25rem 0.6rem;
+  padding: 0.3rem 0.65rem;
   border-radius: 4px;
   cursor: pointer;
 }
 
 .nav-toggle:hover {
-  background: var(--color-gold-light);
-  color: var(--color-header-bar);
-  border-color: var(--color-gold-light);
+  background: var(--color-header-bar);
+  color: var(--color-surface-linen);
+  border-color: var(--color-header-bar);
 }
 
 .nav-toggle:focus,
 .nav-toggle:focus-visible {
-  outline: 2px solid var(--color-gold-light);
+  outline: 2px solid var(--color-gold-ink);
   outline-offset: 2px;
 }
 
-/* Cart ("Basket (N)") control in the header bar (#420) — always visible: it
-   opens the cart drawer on <=768px and mirrors the sticky sidebar on desktop.
-   Defined before the header @media breakpoints so responsive overrides take effect. */
-.cart-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  color: var(--color-linen);
-  font-family: var(--font-secondary);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  white-space: nowrap;
-  cursor: pointer;
-  opacity: 0.92;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.cart-btn:hover {
-  background: transparent;
-  color: var(--color-gold-light);
-  opacity: 1;
-}
-
-.cart-btn:focus,
-.cart-btn:focus-visible {
-  outline: 2px solid var(--color-gold-light);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-/* Narrow-desktop single-row transition: widen side padding and tighten link
-   gaps/wordmark slightly so adjacent nav links retain clearance right above 1180px. */
-@media (width >= 1181px) and (width <= 1260px) {
+/* Narrow-desktop single-row transition: tighten side padding and link gaps
+   slightly so adjacent nav links retain clearance right above 1180px. */
+@media (width >= 1181px) and (width <= 1280px) {
   .app-header-bar {
-    padding: 0.6rem 1.5rem;
+    padding: 0.85rem 1.25rem;
+    gap: 1rem;
   }
 
   .app-nav,
   .app-header-right {
-    gap: 1.15rem;
+    gap: 1.1rem;
   }
 
-  .brand-wordmark {
-    width: clamp(150px, 21vw, 260px);
+  .app-nav a {
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
   }
 }
 
-/* Between 1180px and the 640px hamburger, all six nav items cannot share a single
-   row beside the centered wordmark without colliding (#423 2a). Stack the gold
-   wordmark on its own top row and center the combined link row underneath it. */
+/* Between 1180px and the 640px hamburger, stack the brand lockup on row 1 and
+   center the combined inline navigation row underneath with zero overlap. */
 @media (width >= 641px) and (width <= 1180px) {
   .app-header-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 0.55rem 1.25rem;
-    padding: 0.65rem 1.25rem;
+    gap: 0.65rem 1.35rem;
+    padding: 0.85rem 1.25rem;
   }
 
   .app-header-brand {
@@ -272,62 +330,71 @@
   .app-header-right {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.45rem 1.25rem;
+    gap: 0.5rem 1.35rem;
   }
 
-  .app-nav a,
-  .cart-btn {
+  .app-nav a {
     font-size: 0.68rem;
-    letter-spacing: 0.12em;
-  }
-
-  .brand-wordmark {
-    width: clamp(160px, 24vw, 240px);
+    letter-spacing: 0.13em;
   }
 }
 
 @media (width >= 641px) and (width <= 768px) {
   .app-header-bar {
-    gap: 0.5rem 0.85rem;
-    padding: 0.55rem 0.85rem;
+    gap: 0.55rem 0.9rem;
+    padding: 0.75rem 0.9rem;
   }
 
   .app-nav,
   .app-header-right {
-    gap: 0.4rem 0.85rem;
+    gap: 0.45rem 0.9rem;
   }
 
-  .app-nav a,
-  .cart-btn {
+  .app-nav a {
     font-size: 0.64rem;
-    letter-spacing: 0.09em;
-  }
-
-  .brand-wordmark {
-    width: clamp(145px, 24vw, 200px);
+    letter-spacing: 0.1em;
   }
 }
 
-/* Hamburger breakpoint = 640px (documented above). At 641–768px the nav stays
-   inline; below 640px it collapses behind the toggle button (#108 decision). */
+/* Hamburger breakpoint = 640px. At 641–768px the nav stays inline;
+   at <= 640px it collapses behind the toggle button. */
 @media (width <= 640px) {
+  .app-announcement-bar {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    padding: 0.45rem 0.75rem;
+  }
+
   .app-header-bar {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
       'toggle brand .'
       'navleft navleft navleft'
       'navright navright navright';
-    column-gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    gap: 0.25rem 0.5rem;
+    padding: 0.65rem 0.75rem;
   }
 
   .app-header-brand {
     min-width: 0;
+    gap: 0.5rem;
   }
 
-  .brand-wordmark {
-    width: clamp(96px, 32vw, 160px);
-    max-width: 100%;
+  .brand-monogram {
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 0.95rem;
+  }
+
+  .brand-wordmark-heading {
+    font-size: clamp(1.05rem, 4.5vw, 1.45rem);
+    letter-spacing: 0.1em;
+    white-space: normal;
+  }
+
+  .brand-subtitle {
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
   }
 
   .nav-toggle {
@@ -346,26 +413,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.85rem;
     padding: 0.75rem 0;
   }
 
   .app-nav-left {
     grid-area: navleft;
     justify-self: stretch;
+    border-top: 1px solid rgb(178 148 91 / 30%);
+    margin-top: 0.4rem;
   }
 
   .app-nav-right {
     grid-area: navright;
     justify-self: stretch;
-  }
-
-  .cart-btn {
-    grid-area: basket;
-    justify-self: end;
-    padding: 0.35rem 0;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
+    padding-top: 0;
   }
 }
 
@@ -411,85 +473,93 @@
   .app-main {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .cart-section {
-    order: -1;
-  }
 }
 
-/* Backdrop overlay shown behind the drawer when open (click to dismiss). */
-.cart-backdrop {
-  display: none;
-}
-
-.cart-badge {
-  display: inline;
-  min-width: 0;
-  height: auto;
-  padding: 0;
-  background: none;
-  color: inherit;
-  font-size: inherit;
-  font-family: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-}
-
-@media (width <= 768px) {
-  /* Cart becomes a slide-over drawer from the right edge. The sidebar's sticky
-     behaviour (from .cart in Cart.css) is overridden here: the aside is taken
-     out of flow and parked off-screen, sliding in when data-drawer-open=true.
-     `visibility: hidden` when closed keeps it out of the tab order and the
-     accessibility tree (and makes the playwright toBeHidden() assertion true),
-     while a transition on transform gives the slide animation. */
-  .cart-section {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100dvh;
-    width: min(85vw, 360px);
-    z-index: 1000;
-    transform: translateX(100%);
-    visibility: hidden;
-    transition: transform 0.3s ease, visibility 0s linear 0.3s;
-    overflow-y: auto;
-    box-shadow: -8px 0 24px rgb(0 0 0 / 30%);
-  }
-
-  .cart-section[data-drawer-open='true'] {
-    transform: translateX(0);
-    visibility: visible;
-    transition: transform 0.3s ease, visibility 0s;
-
-    /* Must sit ABOVE the backdrop (z-index: 999) so its controls remain
-       clickable. The aside is rendered before .cart-backdrop in the DOM, so
-       without this the backdrop would intercept pointer events over the panel. */
-    z-index: 1001;
-  }
-
-  /* Backdrop only renders (in JSX) and shows when the drawer is open. */
-  .cart-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: rgb(0 0 0 / 50%);
-    opacity: 1;
-  }
-}
+/* ================= Global 3-Column Studio Footer ================= */
 
 .app-footer {
-  text-align: center;
-  padding: 2rem 1.5rem;
-  margin-top: 3rem;
-
-  /* #420: the footer tile takes the header bar's navy (#122438) with light linen ink */
   background-color: var(--color-header-bar);
-  border-top: 2px solid var(--color-gold);
-  border-radius: 4px;
+  border-top: 1px solid rgb(178 148 91 / 45%);
   color: var(--color-linen);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   overflow-wrap: break-word;
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 2rem;
+}
+
+.footer-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  text-align: left;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid rgb(178 148 91 / 25%);
+}
+
+.footer-studio-col {
+  min-width: 0;
+}
+
+.footer-studio-heading {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-gold-light);
+  margin-bottom: 0.85rem;
+}
+
+.footer-studio-blurb {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-linen);
+  max-width: 34ch;
+  margin-bottom: 1rem;
+}
+
+.footer-studio-division {
+  font-family: var(--font-secondary);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.footer-col-title {
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  margin-bottom: 1rem;
+}
+
+.footer-studio-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-enquiries-email {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  color: var(--color-linen);
+  margin-bottom: 0.35rem;
+}
+
+.footer-enquiries-note {
+  font-family: var(--font-primary);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-stone);
 }
 
 .footer-nav {
@@ -497,20 +567,55 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.4rem 0.6rem;
-  margin-bottom: 1rem;
+  gap: 0.4rem 0.65rem;
+  padding: 1.5rem 0 1rem;
 }
 
 .footer-nav-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
 }
 
 .footer-nav-sep {
   color: var(--color-gold-light);
   opacity: 0.65;
   user-select: none;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(178 148 91 / 18%);
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--color-stone);
+}
+
+.footer-locations {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (width <= 768px) {
+  .footer-inner {
+    padding: 2.5rem 1.25rem 1.75rem;
+  }
+
+  .footer-studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 /* Background-refresh progress bar */

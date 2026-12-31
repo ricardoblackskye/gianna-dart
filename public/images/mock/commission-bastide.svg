@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Provençal Bastide sun-washed plaster salon and vessel">
+  <rect width="640" height="480" fill="#f6f2e7"/>
+  <rect x="0" y="348" width="640" height="132" fill="#d8d1c4"/>
+  <!-- Sunlit plaster arch opening -->
+  <path d="M168 348 L168 174 A152 126 0 0 1 472 174 L472 348 Z" fill="#efe9dc" stroke="#bfb6a6" stroke-width="3"/>
+  <polygon points="168,348 472,348 560,480 80,480" fill="#f6f2e7" opacity="0.55"/>
+  <!-- Low stone bench & earthenware vessel -->
+  <rect x="198" y="314" width="244" height="20" fill="#bfb6a6"/>
+  <rect x="220" y="334" width="24" height="14" fill="#977942"/>
+  <rect x="396" y="334" width="24" height="14" fill="#977942"/>
+  <path d="M294 218 C274 252 282 298 320 314 C358 298 366 252 346 218 Z" fill="#b2945b"/>
+  <ellipse cx="320" cy="216" rx="26" ry="7" fill="#cbb17e"/>
+  <path d="M320 216 C318 184 306 160 284 142" fill="none" stroke="#2a332e" stroke-width="2.5"/>
+  <path d="M320 216 C326 178 342 154 364 138" fill="none" stroke="#2a332e" stroke-width="2.5"/>
+</svg>

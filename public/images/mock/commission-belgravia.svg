@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" role="img" aria-label="Belgravia Townhouse drawing room interior study">
+  <rect width="600" height="640" fill="#f6f2e7"/>
+  <rect x="0" y="476" width="600" height="164" fill="#d8d1c4"/>
+  <!-- Georgian dado rail & cornice -->
+  <line x1="0" y1="74" x2="600" y2="74" stroke="#bfb6a6" stroke-width="4"/>
+  <line x1="0" y1="378" x2="600" y2="378" stroke="#977942" stroke-width="2"/>
+  <!-- Twin arched alcoves -->
+  <path d="M72 378 L72 192 A68 68 0 0 1 208 192 L208 378 Z" fill="#efe9dc" stroke="#2a332e" stroke-width="2"/>
+  <path d="M392 378 L392 192 A68 68 0 0 1 528 192 L528 378 Z" fill="#efe9dc" stroke="#2a332e" stroke-width="2"/>
+  <!-- Central tall mirror & console -->
+  <rect x="242" y="132" width="116" height="186" fill="#d8d1c4" stroke="#b2945b" stroke-width="3"/>
+  <rect x="228" y="340" width="144" height="16" fill="#122438"/>
+  <rect x="246" y="356" width="14" height="120" fill="#122438"/>
+  <rect x="340" y="356" width="14" height="120" fill="#122438"/>
+  <ellipse cx="300" cy="316" rx="18" ry="24" fill="#977942"/>
+</svg>
