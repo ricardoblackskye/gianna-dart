@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { normalizeHeaderJewelBox } from '../src/data/headerJewelBox'
+import { normalizeSelectedCommissions } from '../src/data/selectedCommissions'
 
 const read = (relPath) => readFileSync(path.resolve(process.cwd(), relPath), 'utf8')
 
@@ -175,13 +176,21 @@ describe("Two-tier L'Écrin Studio header, editorial hero, discipline row and sh
     }
   })
 
-  it('renders hero scrim, dual CTAs, floating provenance card, 3-card discipline row and Sections 3–6', () => {
+  it('renders hero scrim, dual CTAs, 3-card discipline row, Sections 3–6, CommissionModal, and removes Issue #6 provenance card & intro copy', () => {
     const landingAndDefaults = landingJsx + '\n' + headerDefaults
     expect(landingCss).toMatch(/\.home-hero-scrim\s*\{/)
     expect(landingJsx).toContain('className="home-hero-scrim"')
     expect(landingJsx).toContain('id="selected-commissions" className="home-hero-cta"')
     expect(landingJsx).toContain('className="home-hero-cta-secondary" to="/contact"')
-    expect(landingJsx).toContain('className="provenance-card"')
+    expect(landingJsx).not.toContain('provenance-card')
+    expect(landingCss).not.toContain('provenance-card')
+    expect(landingJsx).not.toContain('From listed Georgian townhouses')
+    expect(landingCss).not.toContain('From listed Georgian townhouses')
+    expect(landingJsx).toContain("import CommissionModal from './CommissionModal'")
+    expect(landingJsx).toContain('<CommissionModal')
+    expect(landingCss).toMatch(/\.commission-card:hover\s*\{[^}]*transform:\s*translateY\(-6px\)/)
+    expect(landingCss).toMatch(/\.commission-card:hover \.commission-card-media img\s*\{[^}]*transform:\s*scale\(1\.04\)/)
+    expect(landingCss).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     expect(landingJsx).toContain('id="our-discipline"')
     expect(landingAndDefaults).toContain('Our Discipline')
     expect(landingJsx).toContain('id="selected-commissions"')
@@ -298,6 +307,64 @@ describe('Wix HeaderTile top-tile wiring', () => {
   it('frames .discipline-card-media img at 4 / 3 aspect-ratio', () => {
     const mediaImgBlock = landingCss.match(/\.discipline-card-media img\s*\{[^}]*\}/)?.[0] ?? ''
     expect(mediaImgBlock).toMatch(/aspect-ratio:\s*4\s*\/\s*3/)
+  })
+})
+
+describe('Wix SelectedCommissions wiring', () => {
+  const contentService = read('src/services/wixContentService.js')
+  const selectedCommissionsModule = read('src/data/selectedCommissions.js')
+  const commissionModalJsx = read('src/components/CommissionModal.jsx')
+
+  it('queries SelectedCommissions and sanitizes/validates fields without dangerouslySetInnerHTML', () => {
+    expect(contentService).toContain("fetchCollection('SelectedCommissions')")
+    expect(selectedCommissionsModule).toContain('resolveWixImageUrl')
+    expect(selectedCommissionsModule).toContain('stripHtml')
+    expect(selectedCommissionsModule).toMatch(/HEX_COLOR_PATTERN/)
+    expect(selectedCommissionsModule).toMatch(/row\[`palette\$\{slot\}`\]/)
+    expect(selectedCommissionsModule).not.toContain('dangerouslySetInnerHTML')
+    expect(commissionModalJsx).not.toContain('dangerouslySetInnerHTML')
+
+    const normalized = normalizeSelectedCommissions([{
+      _id: 'comm-live-1',
+      _publishStatus: 'PUBLISHED',
+      _createdDate: '2026-01-10T10:00:00Z',
+      title: 'NORMANDY · HISTORIC RESTORATION · 2026',
+      largeName: 'Château de Lumière',
+      location: 'Normandy',
+      area: '520 sq m',
+      scope: 'Historic Restoration',
+      smallDescription: '17th-Century Limestone Estate',
+      fullDescription: '<p>Restored with <strong>limewash</strong> &amp; oak.</p>',
+      mainImage: 'wix:image://v1/abc123~mv2.jpg/estate.jpg#originWidth=1200&originHeight=800',
+      palette1: '#efe9dc',
+      palette1Label: 'Limewash',
+      palette2: '#d8d1c4',
+      palette2Label: 'Limestone',
+      palette3: '#2a332e',
+      palette3Label: 'Smoked Oak',
+      palette4: '#b2945b',
+      palette4Label: 'Aged Brass'
+    }])
+
+    expect(normalized).toHaveLength(1)
+    expect(normalized[0]).toMatchObject({
+      id: 'comm-live-1',
+      category: 'HISTORIC RESTORATION',
+      title: 'Château de Lumière',
+      location: 'Normandy',
+      year: '2026',
+      area: '520 sq m',
+      scope: 'Historic Restoration',
+      fullDescription: 'Restored with limewash & oak.',
+      image: 'https://static.wixstatic.com/media/abc123~mv2.jpg',
+      isFromWix: true
+    })
+    expect(normalized[0].palette).toEqual([
+      { color: '#efe9dc', label: 'Limewash' },
+      { color: '#d8d1c4', label: 'Limestone' },
+      { color: '#2a332e', label: 'Smoked Oak' },
+      { color: '#b2945b', label: 'Aged Brass' }
+    ])
   })
 })
 
