@@ -553,10 +553,6 @@
   object-fit: cover;
 }
 
-.commissions-grid-asymmetric .commission-card:nth-child(2) .commission-card-media img {
-  aspect-ratio: 4 / 3;
-}
-
 .commission-card-body {
   display: flex;
   flex-direction: column;
@@ -761,6 +757,12 @@
 
 .journal-study-featured .journal-study-media img {
   aspect-ratio: 16 / 10;
+}
+
+/* Stylelint no-descending-specificity: keep higher-specificity img rule
+   after lower-specificity .material-card-media img and .journal-study-media img */
+.commissions-grid-asymmetric .commission-card:nth-child(2) .commission-card-media img {
+  aspect-ratio: 4 / 3;
 }
 
 .journal-study-secondary .journal-study-media {

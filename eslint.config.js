@@ -43,5 +43,16 @@ export default [
         assert: 'readonly'
       }
     }
+  },
+  {
+    files: ['**/*.js'],
+    ignores: ['**/*[Ww][Ii][Xx]*'],
+    rules: {
+      'no-template-curly-in-string': 'error',
+      quotes: ['error', 'single', { avoidEscape: true, allowTemplateLiterals: false }],
+      semi: ['error', 'never'],
+      'comma-dangle': ['error', 'never'],
+      'space-before-function-paren': ['error', 'always']
+    }
   }
 ]
