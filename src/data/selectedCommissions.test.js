@@ -6,7 +6,7 @@ import {
 
 const HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i
 
-describe('DEFAULT_SELECTED_COMMISSIONS (Issue #6)', () => {
+describe('DEFAULT_SELECTED_COMMISSIONS (Issue #7)', () => {
   it('defines 4 complete fallback commissions with The Manoir Restoration featured first and 4 material swatches each', () => {
     expect(DEFAULT_SELECTED_COMMISSIONS).toHaveLength(4)
     expect(DEFAULT_SELECTED_COMMISSIONS.map((c) => c.title)).toEqual([
@@ -51,7 +51,7 @@ describe('DEFAULT_SELECTED_COMMISSIONS (Issue #6)', () => {
   })
 })
 
-describe('normalizeSelectedCommissions (Issue #6)', () => {
+describe('normalizeSelectedCommissions (Issue #7)', () => {
   const WIX_MEDIA_BASE = ['https:', '', 'static.wixstatic.com', 'media'].join('/')
 
   it('sorts published rows ascending by _createdDate (both $date objects and ISO strings) and marks only oldest as featured', () => {
@@ -220,5 +220,29 @@ describe('normalizeSelectedCommissions (Issue #6)', () => {
       { color: '#abc', label: '#ABC' },
       { color: '#122438', label: 'Atelier Ink' }
     ])
+  })
+
+  it('prefers trailing 4-digit year over historical years in title meta before falling back', () => {
+    const result = normalizeSelectedCommissions([
+      {
+        _id: 'hist-1',
+        _publishStatus: 'PUBLISHED',
+        _createdDate: '2026-01-01T00:00:00.000Z',
+        title: '1785 Manor · Historic Restoration · 2026',
+        largeName: 'Manoir 1785',
+        scope: 'Historic Restoration'
+      },
+      {
+        _id: 'hist-2',
+        _publishStatus: 'PUBLISHED',
+        _createdDate: '2026-01-02T00:00:00.000Z',
+        title: 'Normandy · 2024 · Historic Restoration',
+        largeName: 'Normandy Annex',
+        scope: 'Historic Restoration'
+      }
+    ])
+
+    expect(result[0].year).toBe('2026')
+    expect(result[1].year).toBe('2024')
   })
 })

@@ -141,9 +141,11 @@ function parseCreatedDateMs (createdDate) {
   return Number.POSITIVE_INFINITY
 }
 
-function parseYearFromMeta (titleMeta) {
-  if (typeof titleMeta !== 'string') return '—'
-  const match = /\b(\d{4})\b/.exec(titleMeta)
+function parseYearFromMeta (meta) {
+  if (typeof meta !== 'string') return '—'
+  const trailingMatch = /(\d{4})\s*$/.exec(meta)
+  if (trailingMatch) return trailingMatch[1]
+  const match = /\b(\d{4})\b/.exec(meta)
   return match ? match[1] : '—'
 }
 

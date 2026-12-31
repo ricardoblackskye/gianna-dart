@@ -159,4 +159,31 @@ describe('CommissionModal', () => {
     unmount()
     expect(document.body.style.overflow).toBe('auto')
   })
+
+  it('does not re-focus close button when onClose reference changes while open and calls latest onClose on Escape', () => {
+    const firstOnClose = vi.fn()
+    const secondOnClose = vi.fn()
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <CommissionModal commission={SAMPLE_COMMISSION} onClose={firstOnClose} />
+      </MemoryRouter>
+    )
+
+    const ctaLink = screen.getByRole('link', { name: 'Enquire About a Similar Commission' })
+    ctaLink.focus()
+    expect(document.activeElement).toBe(ctaLink)
+
+    rerender(
+      <MemoryRouter>
+        <CommissionModal commission={SAMPLE_COMMISSION} onClose={secondOnClose} />
+      </MemoryRouter>
+    )
+
+    expect(document.activeElement).toBe(ctaLink)
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(firstOnClose).not.toHaveBeenCalled()
+    expect(secondOnClose).toHaveBeenCalledTimes(1)
+  })
 })

@@ -55,11 +55,14 @@ describe('Cloudflare Wrangler configuration', () => {
   })
 
   it('distinguishes primary headless Wix site vars from the existing Gianna D\'Art Wix site var', () => {
+    const raw = readFileSync(path.resolve(process.cwd(), 'wrangler.jsonc'), 'utf8')
+    expect(raw.endsWith('\n')).toBe(true)
     const config = loadWranglerConfig()
     expect(config.vars?.WIX_SITE_URL).toBe('https://www.lecrinstudio.co.uk')
     expect(config.vars?.WIX_CONTENT_CLIENT_ID).toBe('101dc4c2-f3fb-48ce-99c4-d26c3562f738')
     expect(typeof config.vars?.WIX_GIANNADART_CLIENT_ID).toBe('string')
     expect(config.vars?.WIX_CLIENT_ID).toBeUndefined()
+    expect(config.vars?.VITE_WIX_GIANNADART_CLIENT_ID).toBeUndefined()
   })
 })
 

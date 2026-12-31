@@ -15,6 +15,8 @@ const FOCUSABLE_SELECTOR = [
 function CommissionModal({ commission, onClose }) {
   const dialogRef = useRef(null)
   const closeBtnRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
 
   useEffect(() => {
     if (!commission || typeof document === 'undefined') return undefined
@@ -25,7 +27,7 @@ function CommissionModal({ commission, onClose }) {
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        onClose()
+        onCloseRef.current()
         return
       }
 
@@ -55,7 +57,7 @@ function CommissionModal({ commission, onClose }) {
       document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = previousOverflow
     }
-  }, [commission, onClose])
+  }, [commission])
 
   if (!commission) return null
 

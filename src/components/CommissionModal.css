@@ -229,3 +229,9 @@
     text-align: center;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .commission-modal-cta {
+    transition: none;
+  }
+}

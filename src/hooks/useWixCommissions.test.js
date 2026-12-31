@@ -5,7 +5,7 @@ import { DEFAULT_SELECTED_COMMISSIONS } from '../data/selectedCommissions'
 import { createQueryWrapper } from '../test-utils'
 import * as wixContentService from '../services/wixContentService'
 
-describe('useWixCommissions (Issue #6)', () => {
+describe('useWixCommissions (Issue #7)', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     vi.unstubAllEnvs()
