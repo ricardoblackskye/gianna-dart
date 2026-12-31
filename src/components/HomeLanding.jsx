@@ -1,12 +1,12 @@
-import { useState } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import SectionLink from './SectionLink'
+import CommissionModal from './CommissionModal'
 import { DEFAULT_HEADER_JEWEL_BOX } from '../data/headerJewelBox'
+import { DEFAULT_SELECTED_COMMISSIONS } from '../data/selectedCommissions'
 import {
-  FLOATING_PROVENANCE_CARD,
   COMMISSION_CATEGORIES,
-  SELECTED_COMMISSIONS,
   ATELIER_MATERIALS,
   JOURNAL_STUDIES,
 } from '../data/homeShowcase'
@@ -14,9 +14,9 @@ import './HomeLanding.css'
 
 /**
  * L'Écrin Studio homepage (Sections 1–6):
- * - Section 1: Full-bleed dark editorial hero + floating provenance card (hero image wired to Wix `HeaderTile`)
+ * - Section 1: Full-bleed dark editorial hero (hero image wired to Wix `HeaderTile`)
  * - Section 2: Dynamic 3-card Our Discipline row (wired to Wix `HeaderTile` image1–3 fields)
- * - Section 3: Filterable Selected Commissions showcase
+ * - Section 3: Filterable Selected Commissions showcase (wired to Wix `SelectedCommissions` + monograph modal)
  * - Section 4: The Atelier Palette (4 material studies)
  * - Section 5: The Journal preview (featured + 2 secondary essays)
  * - Section 6: Private Commissions CTA band
@@ -24,8 +24,17 @@ import './HomeLanding.css'
 function HomeLanding({
   headerContent = DEFAULT_HEADER_JEWEL_BOX,
   headerLoading = false,
+  commissions = DEFAULT_SELECTED_COMMISSIONS,
+  commissionsLoading = false,
 }) {
   const [activeCategory, setActiveCategory] = useState('ALL')
+  const [activeCommission, setActiveCommission] = useState(null)
+  const triggerButtonRef = useRef(null)
+
+  const handleCloseModal = useCallback(() => {
+    setActiveCommission(null)
+    triggerButtonRef.current?.focus()
+  }, [])
 
   const content = headerContent || DEFAULT_HEADER_JEWEL_BOX
   const disciplines =
@@ -33,14 +42,24 @@ function HomeLanding({
       ? content.disciplines
       : DEFAULT_HEADER_JEWEL_BOX.disciplines
 
+  const commissionsList =
+    Array.isArray(commissions) && commissions.length > 0
+      ? commissions
+      : DEFAULT_SELECTED_COMMISSIONS
+
   const visibleCommissions =
     activeCategory === 'ALL'
-      ? SELECTED_COMMISSIONS
-      : SELECTED_COMMISSIONS.filter((item) => item.category === activeCategory)
+      ? commissionsList
+      : commissionsList.filter(
+          (item) => (item.category || '').trim().toUpperCase() === activeCategory
+        )
 
   return (
-    <div className="home-frame" aria-busy={headerLoading ? 'true' : undefined}>
-      {/* Section 1: Full-bleed Editorial Hero + Floating Provenance Card */}
+    <div
+      className="home-frame"
+      aria-busy={headerLoading || commissionsLoading ? 'true' : undefined}
+    >
+      {/* Section 1: Full-bleed Editorial Hero */}
       <section className="home-hero" aria-labelledby="home-hero-title">
         <div className="home-hero-media">
           {headerLoading ? (
@@ -79,33 +98,6 @@ function HomeLanding({
               </Link>
             </div>
           </div>
-
-          <aside className="provenance-card" aria-label="Provenance and elevation preview">
-            <div className="provenance-card-header">
-              <span className="provenance-kicker">{FLOATING_PROVENANCE_CARD.kicker}</span>
-              <span className="provenance-commission">{FLOATING_PROVENANCE_CARD.commissionNumber}</span>
-            </div>
-            <div className="provenance-card-media">
-              <img
-                src={FLOATING_PROVENANCE_CARD.image}
-                alt={FLOATING_PROVENANCE_CARD.imageAlt}
-                width="400"
-                height="240"
-              />
-            </div>
-            <ul className="provenance-swatches" aria-label="Material palette swatches">
-              {FLOATING_PROVENANCE_CARD.swatches.map((swatch) => (
-                <li key={swatch.label} className="provenance-swatch">
-                  <span
-                    className="provenance-swatch-dot"
-                    style={{ backgroundColor: swatch.color }}
-                    aria-hidden="true"
-                  />
-                  <span className="provenance-swatch-label">{swatch.label}</span>
-                </li>
-              ))}
-            </ul>
-          </aside>
         </div>
       </section>
 
@@ -119,10 +111,6 @@ function HomeLanding({
                 Our Discipline
               </h2>
             </div>
-            <p className="section-intro">
-              From listed Georgian townhouses to rural French manoirs, every commission begins with
-              proportion, light, and historical respect.
-            </p>
           </div>
 
           <div className="discipline-grid">
@@ -210,35 +198,63 @@ function HomeLanding({
                 : 'commissions-grid'
             }
           >
-            {visibleCommissions.map((commission) => (
-              <article
-                key={commission.id}
-                className={
-                  commission.featured && activeCategory === 'ALL'
-                    ? 'commission-card commission-card-featured'
-                    : 'commission-card'
-                }
-              >
-                <div className="commission-card-media">
-                  <img
-                    src={commission.image}
-                    alt={commission.imageAlt}
-                    width="800"
-                    height="560"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="commission-card-body">
-                  <p className="commission-meta">{commission.meta}</p>
-                  <h3 className="commission-title">{commission.title}</h3>
-                  <p className="commission-subtitle">{commission.subtitle}</p>
-                  <Link className="commission-link" to={commission.to}>
-                    View Monograph
-                    <span aria-hidden="true"> &#8594;</span>
-                  </Link>
-                </div>
-              </article>
-            ))}
+            {commissionsLoading
+              ? [0, 1, 2, 3].map((slot) => (
+                  <article
+                    key={slot}
+                    className={
+                      slot === 0 && activeCategory === 'ALL'
+                        ? 'commission-card commission-card-featured commission-card-skeleton'
+                        : 'commission-card commission-card-skeleton'
+                    }
+                    aria-hidden="true"
+                  >
+                    <div className="header-tile-skeleton commission-media-skeleton" />
+                    <div className="commission-card-body">
+                      <span className="header-tile-skeleton commission-meta-skeleton" />
+                      <span className="header-tile-skeleton commission-title-skeleton" />
+                      <span className="header-tile-skeleton commission-line-skeleton" />
+                      <span className="header-tile-skeleton commission-line-skeleton short" />
+                      <span className="header-tile-skeleton commission-link-skeleton" />
+                    </div>
+                  </article>
+                ))
+              : visibleCommissions.map((commission) => (
+                  <article
+                    key={commission.id}
+                    className={
+                      commission.featured && activeCategory === 'ALL'
+                        ? 'commission-card commission-card-featured'
+                        : 'commission-card'
+                    }
+                  >
+                    <div className="commission-card-media">
+                      <img
+                        src={commission.image}
+                        alt={commission.imageAlt}
+                        width="800"
+                        height="560"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="commission-card-body">
+                      <p className="commission-meta">{commission.meta}</p>
+                      <h3 className="commission-title">{commission.title}</h3>
+                      <p className="commission-subtitle">{commission.subtitle}</p>
+                      <button
+                        type="button"
+                        className="commission-link"
+                        onClick={(e) => {
+                          triggerButtonRef.current = e.currentTarget
+                          setActiveCommission(commission)
+                        }}
+                      >
+                        View Monograph
+                        <span aria-hidden="true"> &#8594;</span>
+                      </button>
+                    </div>
+                  </article>
+                ))}
           </div>
         </div>
       </section>
@@ -380,6 +396,7 @@ function HomeLanding({
           </div>
         </div>
       </section>
+      <CommissionModal commission={activeCommission} onClose={handleCloseModal} />
     </div>
   )
 }
@@ -402,6 +419,32 @@ HomeLanding.propTypes = {
     isFromWix: PropTypes.bool,
   }),
   headerLoading: PropTypes.bool,
+  commissions: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string.isRequired,
+      category: PropTypes.string.isRequired,
+      meta: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
+      location: PropTypes.string,
+      year: PropTypes.string,
+      area: PropTypes.string,
+      scope: PropTypes.string,
+      smallDescription: PropTypes.string,
+      subtitle: PropTypes.string.isRequired,
+      fullDescription: PropTypes.string,
+      image: PropTypes.string.isRequired,
+      imageAlt: PropTypes.string.isRequired,
+      palette: PropTypes.arrayOf(
+        PropTypes.shape({
+          color: PropTypes.string.isRequired,
+          label: PropTypes.string.isRequired,
+        })
+      ),
+      featured: PropTypes.bool,
+      isFromWix: PropTypes.bool,
+    })
+  ),
+  commissionsLoading: PropTypes.bool,
 }
 
 export default HomeLanding

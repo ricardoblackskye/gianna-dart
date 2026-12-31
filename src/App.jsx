@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import HomeLanding from './components/HomeLanding'
 import SectionLink from './components/SectionLink'
 import { useWixHeaderContent } from './hooks/useWixHeaderContent'
+import { useWixCommissions } from './hooks/useWixCommissions'
 import { generateOrganizationSchema, generateWebSiteSchema, SITE_NAME } from './utils/structuredData'
 import './App.css'
 
@@ -18,6 +19,7 @@ function App() {
   const location = useLocation()
   const isHome = location.pathname === '/'
   const { headerContent, headerLoading } = useWixHeaderContent({ enabled: isHome })
+  const { commissions, commissionsLoading } = useWixCommissions({ enabled: isHome })
 
   const [navOpen, setNavOpen] = useState(false)
 
@@ -104,6 +106,8 @@ function App() {
           <HomeLanding
             headerContent={headerContent}
             headerLoading={headerLoading}
+            commissions={commissions}
+            commissionsLoading={commissionsLoading}
           />
           <Outlet />
         </main>

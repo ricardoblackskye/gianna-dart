@@ -5,15 +5,19 @@ import { HelmetProvider } from 'react-helmet-async'
 import App from './App'
 import HomePage from './pages/HomePage'
 import * as wixHeaderHook from './hooks/useWixHeaderContent'
+import * as wixCommissionsHook from './hooks/useWixCommissions'
 import { DEFAULT_HEADER_JEWEL_BOX } from './data/headerJewelBox'
+import { DEFAULT_SELECTED_COMMISSIONS } from './data/selectedCommissions'
 
 vi.mock('./components/HomeLanding', () => ({
-  default: ({ headerContent, headerLoading }) => (
+  default: ({ headerContent, headerLoading, commissions, commissionsLoading }) => (
     <div
       className="home-frame"
       data-testid="home-landing"
       data-quote={headerContent?.description ?? ''}
       data-loading={String(Boolean(headerLoading))}
+      data-commissions-count={commissions?.length ?? 0}
+      data-commissions-loading={String(Boolean(commissionsLoading))}
     />
   ),
 }))
@@ -23,6 +27,14 @@ vi.mock('./hooks/useWixHeaderContent', () => ({
     headerContent: DEFAULT_HEADER_JEWEL_BOX,
     headerLoading: false,
     headerError: null,
+  })),
+}))
+
+vi.mock('./hooks/useWixCommissions', () => ({
+  useWixCommissions: vi.fn(() => ({
+    commissions: DEFAULT_SELECTED_COMMISSIONS,
+    commissionsLoading: false,
+    commissionsError: null,
   })),
 }))
 
@@ -45,10 +57,16 @@ function renderApp(initialEntries = ['/']) {
 
 describe('App studio brochure shell', () => {
   beforeEach(() => {
+    vi.clearAllMocks()
     vi.mocked(wixHeaderHook.useWixHeaderContent).mockImplementation(() => ({
       headerContent: DEFAULT_HEADER_JEWEL_BOX,
       headerLoading: false,
       headerError: null,
+    }))
+    vi.mocked(wixCommissionsHook.useWixCommissions).mockImplementation(() => ({
+      commissions: DEFAULT_SELECTED_COMMISSIONS,
+      commissionsLoading: false,
+      commissionsError: null,
     }))
   })
 
@@ -137,6 +155,27 @@ describe('App studio brochure shell', () => {
     const homeLanding = screen.getByTestId('home-landing')
     expect(homeLanding.getAttribute('data-quote')).toBe('“Wix CMS Sanctuary Quote”')
     expect(homeLanding.getAttribute('data-loading')).toBe('true')
+  })
+
+  it('calls useWixCommissions with { enabled: isHome } and passes commissions and commissionsLoading to HomeLanding on /', () => {
+    const customCommissions = DEFAULT_SELECTED_COMMISSIONS.slice(0, 2)
+    vi.mocked(wixCommissionsHook.useWixCommissions).mockReturnValue({
+      commissions: customCommissions,
+      commissionsLoading: true,
+      commissionsError: null,
+    })
+
+    const { unmount } = renderApp(['/'])
+
+    expect(wixCommissionsHook.useWixCommissions).toHaveBeenCalledWith({ enabled: true })
+    const homeLanding = screen.getByTestId('home-landing')
+    expect(homeLanding.getAttribute('data-commissions-count')).toBe('2')
+    expect(homeLanding.getAttribute('data-commissions-loading')).toBe('true')
+    unmount()
+
+    vi.mocked(wixCommissionsHook.useWixCommissions).mockClear()
+    renderApp(['/articles'])
+    expect(wixCommissionsHook.useWixCommissions).toHaveBeenCalledWith({ enabled: false })
   })
 
   it('renders the 3-column studio footer, preserved Footer navigation links, and bottom bar', () => {
