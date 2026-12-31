@@ -6,6 +6,7 @@ import {
   fetchAboutLEcrinMaison,
   fetchFooterPages,
   fetchHeaderJewelBox,
+  fetchSelectedCommissions,
   fetchArticles,
   fetchArticleCategories,
 } from '../services/wixContentService'
@@ -150,6 +151,27 @@ describe('wixContentService', () => {
       expect(OAuthStrategy).toHaveBeenCalledWith({ clientId: 'new-headless-site-client-id' })
       expect(fakeClient.items.query).toHaveBeenCalledWith('AboutLEcrinMaison')
       expect(result).toEqual(companyMock)
+    })
+
+    it('fetchSelectedCommissions queries SelectedCommissions on the primary headless site', async () => {
+      const commissionsMock = [
+        {
+          _id: 'sc-1',
+          _publishStatus: 'PUBLISHED',
+          title: 'NORMANDY · HISTORIC RESTORATION · 2026',
+          largeName: 'The Manoir Restoration',
+          location: 'Normandy',
+          scope: 'Historic Restoration'
+        },
+      ]
+      const fakeClient = makeFakeClient(commissionsMock)
+      createClient.mockReturnValue(fakeClient)
+
+      const result = await fetchSelectedCommissions()
+
+      expect(OAuthStrategy).toHaveBeenCalledWith({ clientId: 'new-headless-site-client-id' })
+      expect(fakeClient.items.query).toHaveBeenCalledWith('SelectedCommissions')
+      expect(result).toEqual(commissionsMock)
     })
   })
 

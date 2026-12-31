@@ -1,15 +1,4 @@
-export const FLOATING_PROVENANCE_CARD = {
-  kicker: 'PROVENANCE & ELEVATION',
-  commissionNumber: 'COMMISSION NO. 042',
-  image: '/images/mock/elevation-commission-042.svg',
-  imageAlt: 'Architectural elevation drawing for Commission No. 042',
-  swatches: [
-    { label: 'Limewash', color: '#efe9dc', tone: 'light' },
-    { label: 'Travertine', color: '#d8d1c4', tone: 'light' },
-    { label: 'Aged Oak', color: '#2a332e', tone: 'dark' },
-    { label: 'Brass', color: '#b2945b', tone: 'light' }
-  ]
-}
+export { DEFAULT_SELECTED_COMMISSIONS as SELECTED_COMMISSIONS } from './selectedCommissions'
 
 export const COMMISSION_CATEGORIES = [
   'ALL',
@@ -17,53 +6,6 @@ export const COMMISSION_CATEGORIES = [
   'HISTORIC RESTORATION',
   'ARCHITECTURE',
   'CURATION'
-]
-
-export const SELECTED_COMMISSIONS = [
-  {
-    id: 'manoir-restoration',
-    category: 'HISTORIC RESTORATION',
-    meta: 'NORMANDY · HISTORIC RESTORATION · 2026',
-    title: 'The Manoir Restoration',
-    subtitle: 'Restoring an 18th-century stone manor with hand-trowelled limewash, reclaimed oak beams, and quiet archival restraint.',
-    image: '/images/mock/commission-manoir.svg',
-    imageAlt: 'The Manoir Restoration interior salon in Normandy',
-    featured: true,
-    to: '/contact'
-  },
-  {
-    id: 'belgravia-townhouse',
-    category: 'RESIDENTIAL',
-    meta: 'LONDON SW1 · RESIDENTIAL · 2025',
-    title: 'Belgravia Townhouse',
-    subtitle: 'Re-proportioning a Grade II Georgian residence around natural daylight, bespoke joinery, and honed limestone.',
-    image: '/images/mock/commission-belgravia.svg',
-    imageAlt: 'Belgravia Townhouse drawing room interior study',
-    featured: false,
-    to: '/contact'
-  },
-  {
-    id: 'cotswolds-stone-orangery',
-    category: 'ARCHITECTURE',
-    meta: 'GLOUCESTERSHIRE · ARCHITECTURE · 2025',
-    title: 'Cotswolds Stone Orangery',
-    subtitle: 'A serene garden pavilion of dressed Cotswold ashlar, bronze casements, and warm travertine floors.',
-    image: '/images/mock/commission-cotswolds.svg',
-    imageAlt: 'Cotswolds Stone Orangery with arched bronze glazing',
-    featured: false,
-    to: '/contact'
-  },
-  {
-    id: 'provencal-bastide',
-    category: 'CURATION',
-    meta: 'LUBERON · CURATION · 2024',
-    title: 'Provençal Bastide',
-    subtitle: 'Curating 18th-century French textiles, stoneware vessels, and patinated timber across sun-washed plaster rooms.',
-    image: '/images/mock/commission-bastide.svg',
-    imageAlt: 'Provençal Bastide sun-washed plaster salon and vessel',
-    featured: false,
-    to: '/contact'
-  }
 ]
 
 export const ATELIER_MATERIALS = [

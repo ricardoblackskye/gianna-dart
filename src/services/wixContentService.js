@@ -114,6 +114,13 @@ export async function fetchAboutLEcrinMaison() {
 }
 
 /**
+ * Fetches the "SelectedCommissions" CMS collection from the primary (new) headless Wix site.
+ */
+export async function fetchSelectedCommissions() {
+  return fetchCollection('SelectedCommissions')
+}
+
+/**
  * Fetches all published articles from the existing Gianna D'Art Wix site's
  * Blog/Posts collection, paginating through all result pages.
  */

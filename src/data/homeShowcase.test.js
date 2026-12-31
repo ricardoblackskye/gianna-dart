@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import * as homeShowcase from './homeShowcase'
 import {
-  FLOATING_PROVENANCE_CARD,
   COMMISSION_CATEGORIES,
   SELECTED_COMMISSIONS,
   ATELIER_MATERIALS,
@@ -69,17 +69,8 @@ describe('homeShowcase static data and mock SVG assets', () => {
     }
   })
 
-  it('defines FLOATING_PROVENANCE_CARD with elevation image and 4 swatches', () => {
-    expect(FLOATING_PROVENANCE_CARD.kicker).toBe('PROVENANCE & ELEVATION')
-    expect(FLOATING_PROVENANCE_CARD.commissionNumber).toBe('COMMISSION NO. 042')
-    expect(FLOATING_PROVENANCE_CARD.image).toBe('/images/mock/elevation-commission-042.svg')
-    expect(FLOATING_PROVENANCE_CARD.imageAlt).toBeTruthy()
-    expect(FLOATING_PROVENANCE_CARD.swatches.map((s) => s.label)).toEqual([
-      'Limewash',
-      'Travertine',
-      'Aged Oak',
-      'Brass'
-    ])
+  it('no longer exports FLOATING_PROVENANCE_CARD (removed per Issue #6)', () => {
+    expect('FLOATING_PROVENANCE_CARD' in homeShowcase).toBe(false)
   })
 
   it('defines COMMISSION_CATEGORIES and 4 SELECTED_COMMISSIONS with valid categories and mock SVGs', () => {
