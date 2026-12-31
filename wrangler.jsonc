@@ -2,19 +2,24 @@
   "name": "gianna-dart",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-23",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": [
+      "/api/*"
+    ],
   },
   "vars": {
     // Primary (new) headless Wix site — CMS pages, header, about, footer, and contact form
-    "WIX_SITE_URL": "https://www.lecrinmaison.co.uk",
-    "WIX_CONTENT_CLIENT_ID": "99689b25-cbea-4bdd-88b9-75ebfd5dc710",
+    "WIX_SITE_URL": "https://www.lecrinstudio.co.uk",
+    "WIX_CONTENT_CLIENT_ID": "101dc4c2-f3fb-48ce-99c4-d26c3562f738",
     // Existing Gianna D'Art Wix site — /articles blog posts, categories, and migrated content
-    "WIX_GIANNADART_CLIENT_ID": "",
+    "VITE_WIX_GIANNADART_CLIENT_ID": "190ce233-7220-4f06-8815-41e072095c95",
+    "WIX_GIANNADART_CLIENT_ID": "190ce233-7220-4f06-8815-41e072095c95",
   },
   "observability": {
     "enabled": true,

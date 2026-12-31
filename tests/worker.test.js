@@ -56,8 +56,8 @@ describe('Cloudflare Wrangler configuration', () => {
 
   it('distinguishes primary headless Wix site vars from the existing Gianna D\'Art Wix site var', () => {
     const config = loadWranglerConfig()
-    expect(config.vars?.WIX_SITE_URL).toBe('https://www.lecrinmaison.co.uk')
-    expect(config.vars?.WIX_CONTENT_CLIENT_ID).toBe('99689b25-cbea-4bdd-88b9-75ebfd5dc710')
+    expect(config.vars?.WIX_SITE_URL).toBe('https://www.lecrinstudio.co.uk')
+    expect(config.vars?.WIX_CONTENT_CLIENT_ID).toBe('101dc4c2-f3fb-48ce-99c4-d26c3562f738')
     expect(typeof config.vars?.WIX_GIANNADART_CLIENT_ID).toBe('string')
     expect(config.vars?.WIX_CLIENT_ID).toBeUndefined()
   })
